@@ -154,3 +154,12 @@ each; `jobs_smoke.txt`, labels `exp67smoke_*`, `exp67smoke2_*`):** all
 jobs (seed bases x000, x025). `bank:same_task` and `bank:other_scene` are
 queued by `~/slurm_util/gate_exp67lda.sh` once both banks hold 150
 episodes. Analysis: `python analyze_exp67.py`.
+
+**Interim (2026-11-28 23:45, 11 of 42 phase-A jobs done; not results).**
+`control` reproduces the own action exactly (d = 0 over 6,000 decisions)
+and is 44/100 vs world-model-on 40/100 on the same scenes (p = 0.57).
+Closed loop so far, paired with `control`: `own:+1` +2.0 pp (n = 50),
+`real:+48` +0.0 pp (n = 50), `real:+96` +10.0 pp [−4, +24] (n = 50,
+p = 0.30); none significant. Single decision: own forecasts from 1–2
+decisions later move the action little above the floor (+0.0007), real
+frames 48/96 steps ahead by +0.006–0.007 (3–4× the floor).
