@@ -1,0 +1,153 @@
+11/28 [15:16:15] WARNING  | >> No private macro file found!         macros.py:53
+                 WARNING  | >> It is recommended to use a private   macros.py:54
+                          macro file                                            
+                 WARNING  | >> To setup, run: python                macros.py:55
+                          /mnt/beegfsnew/scratch/3295540/robocasa-e             
+                          val/robosuite/robosuite/scripts/setup_mac             
+                          ros.py                                                
+11/28 [15:16:21] WARNING  | >> Could not import robosuite_models. __init__.py:30
+                          Some robots may not be available. If                  
+                          you want to use these robots, please                  
+                          install robosuite_models from source                  
+                          (https://github.com/ARISE-Initiative/ro               
+                          bosuite_models) or through pip install.               
+11/28 [15:16:22] WARNING  | >> No private macro file found!         macros.py:28
+                 WARNING  | >> It is recommended to use a private   macros.py:29
+                          macro file                                            
+                 WARNING  | >> To setup, run: python                macros.py:30
+                          /mnt/beegfsnew/scratch/3295540/robocasa-e             
+                          val/robocasa-gr1-tabletop-tasks/robocasa/             
+                          scripts/setup_macros.py                               
+WARNING: mimicgen environments not imported since mimicgen is not installed!
+11/28 [15:17:27] INFO     | >> [*] Warning: Failed to       diag_lookahead.py:40
+                          auto-import framework submodules:                     
+                          non-default argument                                  
+                          'training_task_weights' follows                       
+                          default argument                                      
+[robosuite INFO] Loading controller configuration from: /mnt/beegfsnew/scratch/3295540/robocasa-eval/robosuite/robosuite/controllers/config/robots/default_gr1.json (composite_controller_factory.py:121)
+                 INFO     | >> Loading       composite_controller_factory.py:121
+                          controller                                            
+                          configuration                                         
+                          from:                                                 
+                          /mnt/beegfsnew/scr                                    
+                          atch/3295540/roboc                                    
+                          asa-eval/robosuite                                    
+                          /robosuite/control                                    
+                          lers/config/robots                                    
+                          /default_gr1.json                                     
+11/28 [15:17:31] INFO     | >> No OpenGL_accelerate      acceleratesupport.py:24
+                          module loaded: No module named                        
+                          'OpenGL_accelerate'                                   
+11/28 [15:17:32] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+[seeded_episodes] reset #0 -> seed 1000
+11/28 [15:17:38] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+/home/3295540/.conda/envs/robocasa/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:157: UserWarning: [33mWARN: The obs returned by the `reset()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+action keys: [('action.left_hand', 6), ('action.right_hand', 6), ('action.left_arm', 7), ('action.right_arm', 7), ('action.waist', 3)]
+[robosuite INFO] Loading controller configuration from: /mnt/beegfsnew/scratch/3295540/robocasa-eval/robosuite/robosuite/controllers/config/robots/default_gr1.json (composite_controller_factory.py:121)
+11/28 [15:17:39] INFO     | >> Loading       composite_controller_factory.py:121
+                          controller                                            
+                          configuration                                         
+                          from:                                                 
+                          /mnt/beegfsnew/scr                                    
+                          atch/3295540/roboc                                    
+                          asa-eval/robosuite                                    
+                          /robosuite/control                                    
+                          lers/config/robots                                    
+                          /default_gr1.json                                     
+11/28 [15:17:43] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+[seeded_episodes] reset #0 -> seed 1000
+11/28 [15:17:47] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+/home/3295540/.conda/envs/robocasa/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:157: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+after sync: integration state max diff 8.70015264412628
+  derived qacc: shapes (70,) (70,) 8.70015264412628
+  derived qfrc_actuator: shapes (70,) (70,) 0.0077007115809848425
+  derived qfrc_bias: shapes (70,) (70,) 0.015328603839453336
+  derived qfrc_constraint: shapes (70,) (70,) 0.4027925887510264
+  derived actuator_force: shapes (39,) (39,) 0.0077007115809848425
+  derived efc_force: shapes (242,) (242,) 2.104078897467275
+  derived sensordata: shapes (12,) (12,) 0.8772115760905308
+  ncon 72 72 nefc 242 242
+step 0: qpos 6.77e-15 qvel 7.88e-14 ctrl differs at 16 actuators [('robot0_torso_waist_yaw', 142.28790025570098, 142.28790025570197), ('robot0_torso_waist_pitch', 792.0764803525108, 792.0764803525107), ('robot0_torso_waist_roll', 116.20072990579376, 116.20072990579493), ('robot0_r_shoulder_pitch', 481.7431799608519, 481.7431799608518), ('robot0_r_shoulder_roll', 102.0547342012527, 102.05473420125286), ('robot0_r_shoulder_yaw', 114.94213617037099, 114.9421361703712), ('robot0_r_wrist_yaw', -22.253110154304196, -22.25311015430468), ('robot0_r_wrist_roll', 112.30190623826434, 112.30190623826468)]
+step 1: qpos 8.55e-15 qvel 3.79e-14 ctrl differs at 16 actuators [('robot0_torso_waist_yaw', 148.91067705491585, 148.91067705491486), ('robot0_torso_waist_pitch', 783.2495557189651, 783.2495557189659), ('robot0_torso_waist_roll', 118.37452713891021, 118.37452713890967), ('robot0_r_shoulder_pitch', 466.146782183723, 466.1467821837226), ('robot0_r_shoulder_roll', 113.17181476789703, 113.17181476789742), ('robot0_r_shoulder_yaw', 122.10144802114601, 122.10144802114674), ('robot0_r_elbow_pitch', 641.7971204657256, 641.7971204657251), ('robot0_r_wrist_yaw', -25.197930226480878, -25.197930226481482)]
+step 2: qpos 7.99e-15 qvel 3.62e-14 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 151.05943872978554, 151.05943872978435), ('robot0_torso_waist_pitch', 772.5223774945359, 772.5223774945345), ('robot0_torso_waist_roll', 120.65833279959303, 120.65833279959375), ('robot0_r_shoulder_pitch', 452.96515877021415, 452.96515877021625), ('robot0_r_shoulder_roll', 122.2659663125826, 122.26596631258089), ('robot0_r_shoulder_yaw', 124.51129241924114, 124.5112924192381), ('robot0_r_elbow_pitch', 629.7486575677431, 629.7486575677437), ('robot0_r_wrist_yaw', -27.732147892550696, -27.732147892550895)]
+step 3: qpos 7.66e-15 qvel 7.98e-14 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 151.5172192143879, 151.51721921438627), ('robot0_torso_waist_pitch', 760.6672838222884, 760.6672838222893), ('robot0_torso_waist_roll', 123.30329552981625, 123.30329552981385), ('robot0_r_shoulder_pitch', 440.6099398979608, 440.60993989796043), ('robot0_r_shoulder_roll', 130.57826775064632, 130.5782677506468), ('robot0_r_shoulder_yaw', 125.08875918689199, 125.08875918689291), ('robot0_r_elbow_pitch', 617.227431269368, 617.2274312693679), ('robot0_r_wrist_yaw', -30.19696205144917, -30.19696205144964)]
+step 4: qpos 4.09e-06 qvel 6.64e-05 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 153.73387867274485, 153.7332516069346), ('robot0_torso_waist_pitch', 747.5189442563378, 747.5184382034489), ('robot0_torso_waist_roll', 126.18392389471695, 126.1838226967935), ('robot0_r_shoulder_pitch', 426.406458652134, 426.40654720448237), ('robot0_r_shoulder_roll', 139.90268104057324, 139.9024355650999), ('robot0_r_shoulder_yaw', 127.52046492396893, 127.51976478215484), ('robot0_r_elbow_pitch', 603.2365381197612, 603.2361766834955), ('robot0_r_wrist_yaw', -31.89855114082009, -31.89866459050361)]
+step 5: qpos 0.000203 qvel 0.0383 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 133.9987702347835, 133.94456761742848), ('robot0_torso_waist_pitch', 575.7765701889609, 576.4297322228583), ('robot0_torso_waist_roll', 70.47918060007267, 70.7440531474836), ('robot0_r_shoulder_pitch', 280.972673083102, 281.15266426294767), ('robot0_r_shoulder_roll', 144.49256771605195, 144.4924996914774), ('robot0_r_shoulder_yaw', 47.70370719777357, 47.79866233197556), ('robot0_r_elbow_pitch', 398.4542735484304, 398.8448427643682), ('robot0_r_wrist_yaw', -39.2175150020488, -39.21984303307885)]
+step 6: qpos 0.000364 qvel 0.0035 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 159.91176121715387, 159.9117178674242), ('robot0_torso_waist_pitch', 102.16795626263514, 102.16768096057032), ('robot0_torso_waist_roll', -142.65554526352048, -142.6560255223028), ('robot0_r_shoulder_pitch', -19.906001502952105, -19.90532452249728), ('robot0_r_shoulder_roll', 203.28854835508477, 203.2928290099883), ('robot0_r_shoulder_yaw', -3.2103690811272436, -3.210598953970733), ('robot0_r_elbow_pitch', -35.39153200819336, -35.39125892629944), ('robot0_r_wrist_yaw', -0.17029773594191266, -0.17041275408307155)]
+step 7: qpos 0.000383 qvel 0.00245 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 163.98646886294674, 163.9862351801449), ('robot0_torso_waist_pitch', 110.21186320977893, 110.21210365745878), ('robot0_torso_waist_roll', -142.7528011129576, -142.7530500123821), ('robot0_r_shoulder_pitch', -18.410922766828975, -18.410533333791182), ('robot0_r_shoulder_roll', 217.77138471546056, 217.77343956403064), ('robot0_r_shoulder_yaw', -3.9578198315398647, -3.958359418668866), ('robot0_r_elbow_pitch', -31.320314785574695, -31.319960146152226), ('robot0_r_wrist_yaw', -0.442492675071889, -0.4426054430005435)]
+step 8: qpos 0.000345 qvel 0.00164 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 166.627462490646, 166.62738838715956), ('robot0_torso_waist_pitch', 117.20249564681623, 117.20272594444556), ('robot0_torso_waist_roll', -142.40367729955946, -142.40381011854515), ('robot0_r_shoulder_pitch', -16.326640365055113, -16.32643633548303), ('robot0_r_shoulder_roll', 229.93390189799294, 229.9345163273003), ('robot0_r_shoulder_yaw', -3.73735654591987, -3.737640965825973), ('robot0_r_elbow_pitch', -27.503683730582797, -27.503361317648274), ('robot0_r_wrist_yaw', -0.4698274608633047, -0.46989116308301576)]
+step 9: qpos 0.000313 qvel 0.00143 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 102.74564893079935, 102.75561647437769), ('robot0_torso_waist_pitch', 295.54256963267795, 295.5541688226346), ('robot0_torso_waist_roll', -90.7276513642999, -90.71894858861343), ('robot0_r_shoulder_pitch', 169.46825048285945, 169.46366571359954), ('robot0_r_shoulder_roll', 167.1349012130696, 167.13788596119488), ('robot0_r_shoulder_yaw', -15.188200289394057, -15.182157900716017), ('robot0_r_elbow_pitch', 206.26292371884074, 206.27013630876874), ('robot0_r_wrist_yaw', 15.043158080665767, 15.043834055225743)]
+step 10: qpos 0.000284 qvel 0.000574 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 91.3161628626411, 91.32350352568075), ('robot0_torso_waist_pitch', 293.0345990732463, 293.0402394749335), ('robot0_torso_waist_roll', -93.49761413458596, -93.49204889508266), ('robot0_r_shoulder_pitch', 182.651443219897, 182.6452339557066), ('robot0_r_shoulder_roll', 164.68827417116034, 164.6913015844783), ('robot0_r_shoulder_yaw', -17.392002505440768, -17.388771146844014), ('robot0_r_elbow_pitch', 209.24301373777848, 209.24537005702112), ('robot0_r_wrist_yaw', 11.209503462459441, 11.2102175546206)]
+step 11: qpos 0.000256 qvel 0.00052 ctrl differs at 17 actuators [('robot0_torso_waist_yaw', 80.79105054774482, 80.79744309899613), ('robot0_torso_waist_pitch', 283.8642497073077, 283.8678333248944), ('robot0_torso_waist_roll', -99.50655035785195, -99.50257217175127), ('robot0_r_shoulder_pitch', 191.56035788096898, 191.55352784764898), ('robot0_r_shoulder_roll', 164.1518973388031, 164.15429221591288), ('robot0_r_shoulder_yaw', -18.836778675686674, -18.835039061107768), ('robot0_r_elbow_pitch', 204.364356270867, 204.36500261656778), ('robot0_r_wrist_yaw', 7.685880070413397, 7.686704276793257)]
+FIRSTSTEP_DONE
+EXIT=0

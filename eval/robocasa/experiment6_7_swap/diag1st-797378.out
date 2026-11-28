@@ -1,0 +1,153 @@
+11/28 [15:18:18] WARNING  | >> No private macro file found!         macros.py:53
+                 WARNING  | >> It is recommended to use a private   macros.py:54
+                          macro file                                            
+                 WARNING  | >> To setup, run: python                macros.py:55
+                          /mnt/beegfsnew/scratch/3295540/robocasa-e             
+                          val/robosuite/robosuite/scripts/setup_mac             
+                          ros.py                                                
+11/28 [15:18:25] WARNING  | >> Could not import robosuite_models. __init__.py:30
+                          Some robots may not be available. If                  
+                          you want to use these robots, please                  
+                          install robosuite_models from source                  
+                          (https://github.com/ARISE-Initiative/ro               
+                          bosuite_models) or through pip install.               
+11/28 [15:18:26] WARNING  | >> No private macro file found!         macros.py:28
+                 WARNING  | >> It is recommended to use a private   macros.py:29
+                          macro file                                            
+                 WARNING  | >> To setup, run: python                macros.py:30
+                          /mnt/beegfsnew/scratch/3295540/robocasa-e             
+                          val/robocasa-gr1-tabletop-tasks/robocasa/             
+                          scripts/setup_macros.py                               
+WARNING: mimicgen environments not imported since mimicgen is not installed!
+11/28 [15:19:33] INFO     | >> [*] Warning: Failed to       diag_lookahead.py:40
+                          auto-import framework submodules:                     
+                          non-default argument                                  
+                          'training_task_weights' follows                       
+                          default argument                                      
+[robosuite INFO] Loading controller configuration from: /mnt/beegfsnew/scratch/3295540/robocasa-eval/robosuite/robosuite/controllers/config/robots/default_gr1.json (composite_controller_factory.py:121)
+                 INFO     | >> Loading       composite_controller_factory.py:121
+                          controller                                            
+                          configuration                                         
+                          from:                                                 
+                          /mnt/beegfsnew/scr                                    
+                          atch/3295540/roboc                                    
+                          asa-eval/robosuite                                    
+                          /robosuite/control                                    
+                          lers/config/robots                                    
+                          /default_gr1.json                                     
+11/28 [15:19:38] INFO     | >> No OpenGL_accelerate      acceleratesupport.py:24
+                          module loaded: No module named                        
+                          'OpenGL_accelerate'                                   
+11/28 [15:19:39] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+[seeded_episodes] reset #0 -> seed 1000
+11/28 [15:19:44] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+/home/3295540/.conda/envs/robocasa/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:157: UserWarning: [33mWARN: The obs returned by the `reset()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+action keys: [('action.left_hand', 6), ('action.right_hand', 6), ('action.left_arm', 7), ('action.right_arm', 7), ('action.waist', 3)]
+[robosuite INFO] Loading controller configuration from: /mnt/beegfsnew/scratch/3295540/robocasa-eval/robosuite/robosuite/controllers/config/robots/default_gr1.json (composite_controller_factory.py:121)
+11/28 [15:19:45] INFO     | >> Loading       composite_controller_factory.py:121
+                          controller                                            
+                          configuration                                         
+                          from:                                                 
+                          /mnt/beegfsnew/scr                                    
+                          atch/3295540/roboc                                    
+                          asa-eval/robosuite                                    
+                          /robosuite/control                                    
+                          lers/config/robots                                    
+                          /default_gr1.json                                     
+11/28 [15:19:48] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+[seeded_episodes] reset #0 -> seed 1000
+11/28 [15:19:55] WARNING  | >> The config has defined for the       robot.py:151
+                          controller "head", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for head from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "base", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for base from                       
+                          self.part_controller_config.                          
+                 WARNING  | >> The config has defined for the       robot.py:151
+                          controller "legs", but the robot does not             
+                          have this component. Skipping, but make               
+                          sure this is intended.Removing the                    
+                          controller config for legs from                       
+                          self.part_controller_config.                          
+/home/3295540/.conda/envs/robocasa/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:157: UserWarning: [33mWARN: The obs returned by the `step()` method is not within the observation space.[0m
+  logger.warn(f"{pre} is not within the observation space.")
+after sync: integration state max diff 0.0
+  derived qacc: shapes (70,) (70,) 259.7483891339661
+  derived qfrc_actuator: shapes (70,) (70,) 829.3374184686893
+  derived qfrc_bias: shapes (70,) (70,) 15.096264199693389
+  derived qfrc_constraint: shapes (70,) (70,) 832.0001223863803
+  derived actuator_force: shapes (39,) (39,) 829.3374184686893
+  derived efc_force: shapes (242,) (222,) -
+  derived sensordata: shapes (12,) (12,) 1644.227028001007
+  ncon 72 67 nefc 242 222
+step 0: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 1: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 2: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 3: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 4: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 5: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 6: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 7: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 8: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 9: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 10: qpos 0 qvel 0 ctrl differs at 0 actuators []
+step 11: qpos 0 qvel 0 ctrl differs at 0 actuators []
+FIRSTSTEP_DONE
+EXIT=0

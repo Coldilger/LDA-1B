@@ -53,7 +53,7 @@ def install() -> int | None:
 
     def reset(self, seed=None, options=None):
         k = getattr(self, "_seeded_episode_k", 0)
-        if log_path and k > 0:
+        if log_path and k > 0 and not getattr(self, "_seeded_no_log", False):  # lookahead twins (experiment6_7_swap)
             with open(log_path, "a") as f:
                 f.write(f"{k - 1} {base + k - 1} {int(getattr(self, '_seeded_success', False))}\n")
         self._seeded_success = False
