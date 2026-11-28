@@ -166,7 +166,7 @@ class SwapPolicy:
             return "frame", now, 0
         if s == "real:-12":
             return ("frame", self.frame_hist[k - 1], 0) if k >= 1 else ("frame", now, 1)
-        h = s[5:]
+        h = s[6:]  # "real:+16" -> "16", the key run_client_swap.py sends
         fut = (swap_msg or {}).get("future", {})
         if h in fut:
             return "frame", np.asarray(fut[h]), 0

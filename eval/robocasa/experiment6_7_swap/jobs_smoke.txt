@@ -3,3 +3,9 @@ own:-1 797395
 own:+1 797396
 real:0 797397
 real:+16 797398
+real:+16 797411 (fixed horizon key)
+real:-12 797412
+real:+96 797413
+bank:same_task 797414
+milk bank 797415
+bank:other_scene 797416

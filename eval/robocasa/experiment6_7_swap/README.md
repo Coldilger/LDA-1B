@@ -121,5 +121,36 @@ timing. Episode outcomes: `../closed_loop/episodes/<label>_<seed base>.txt`.
 
 ## Status
 
-Design and code 2026-11-28; lookahead exact (above). Smoke runs with the
-model (2 episodes each): `jobs_smoke.txt`.
+**Lookahead exact** (2026-11-28, no model; section "Exactness" above).
+
+**Smoke runs with the model (2026-11-28, scene seeds 1000–1001, 2 episodes
+each; `jobs_smoke.txt`, labels `exp67smoke_*`, `exp67smoke2_*`):** all
+`CLIENT_EXIT=0`, 2 episodes logged.
+- `control`: `d(donor, own) = 0.0000` over 120 decisions — the hook
+  reproduces the own action exactly.
+- Fallbacks only where the donor cannot exist: `own:-1` and `real:-12` at
+  the first decision, `own:+1` and `real:+16` at the last (1.7%),
+  `real:+96` at the last 8 decisions (11.7%; episodes always run 720 steps,
+  success does not end them).
+- A bug found and fixed here: the first `real:+16` smoke (job 797398,
+  cancelled) read the horizon key as "+16" while the client sends "16", so
+  every decision fell back to the current frame; rerun 797411 has no
+  fallback but the last decision.
+- Determinism across jobs: the smoke `bank:same_task` run fell back (smoke
+  bank of 2 scenes) to the control run's own forecast for the same scene and
+  decision, and got it back to 0.000 relative change (action 1e-5, float16
+  storage).
+- First single-decision numbers (2 episodes, not results): replaced
+  forecasts from the same task move the action about as much as reseeding
+  (`d` 0.0014 vs floor 0.0014; `own:+1` +0.0003), the other scene ~2× the
+  floor, real frames 4–9× (`real:+16` 0.0073, `real:0` 0.0117).
+- Time per episode (H100, incl. lookahead): ~1.7 min without lookahead,
+  ~3 min for `real:+16`, ~7 min for `real:+96`.
+
+**Full runs (submitted 2026-11-28 via `~/slurm_util/feeder.sh`, labels
+`lda67_*` in `~/slurm_util/queue_done.txt`):** 13 conditions × scene sets
+1000/2000/3000 × 50 episodes, plus the other-scene bank (`exp67bank_other`,
+`PnPMilkToMicrowaveClose`); `real:+48` and `real:+96` split into 25-episode
+jobs (seed bases x000, x025). `bank:same_task` and `bank:other_scene` are
+queued by `~/slurm_util/gate_exp67lda.sh` once both banks hold 150
+episodes. Analysis: `python analyze_exp67.py`.
