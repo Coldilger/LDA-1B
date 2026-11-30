@@ -1,0 +1,90 @@
+{
+ "control": {
+  "n_flips_own": 12113,
+  "mean_lag_steps_when_both_flip": 0.0,
+  "own_flips_donor_does_not": 0,
+  "donor_flips_own_does_not": 0,
+  "first_switch_mean_step": 2.56,
+  "first_switch_diff_vs_control": 0.0
+ },
+ "own_m1": {
+  "n_flips_own": 12175,
+  "mean_lag_steps_when_both_flip": 0.00517964318013648,
+  "own_flips_donor_does_not": 12,
+  "donor_flips_own_does_not": 8,
+  "first_switch_mean_step": 2.56,
+  "first_switch_diff_vs_control": 0.0
+ },
+ "own_p1": {
+  "n_flips_own": 12083,
+  "mean_lag_steps_when_both_flip": -0.0015729778955211524,
+  "own_flips_donor_does_not": 4,
+  "donor_flips_own_does_not": 9,
+  "first_switch_mean_step": 2.473333333333333,
+  "first_switch_diff_vs_control": -0.08666666666666667
+ },
+ "bank_same_task": {
+  "n_flips_own": 12171,
+  "mean_lag_steps_when_both_flip": 0.000576036866359447,
+  "own_flips_donor_does_not": 19,
+  "donor_flips_own_does_not": 13,
+  "first_switch_mean_step": 2.473333333333333,
+  "first_switch_diff_vs_control": -0.08666666666666667
+ },
+ "bank_other_scene": {
+  "n_flips_own": 12166,
+  "mean_lag_steps_when_both_flip": -0.029508466217326976,
+  "own_flips_donor_does_not": 0,
+  "donor_flips_own_does_not": 34,
+  "first_switch_mean_step": 2.473333333333333,
+  "first_switch_diff_vs_control": -0.08666666666666667
+ },
+ "real_m12": {
+  "n_flips_own": 11560,
+  "mean_lag_steps_when_both_flip": 0.060890744606819765,
+  "own_flips_donor_does_not": 64,
+  "donor_flips_own_does_not": 5,
+  "first_switch_mean_step": 2.62,
+  "first_switch_diff_vs_control": 0.06
+ },
+ "real_0": {
+  "n_flips_own": 11669,
+  "mean_lag_steps_when_both_flip": 0.06634948096885813,
+  "own_flips_donor_does_not": 109,
+  "donor_flips_own_does_not": 20,
+  "first_switch_mean_step": 2.62,
+  "first_switch_diff_vs_control": 0.06
+ },
+ "real_p4": {
+  "n_flips_own": 11945,
+  "mean_lag_steps_when_both_flip": 0.06860990369044576,
+  "own_flips_donor_does_not": 212,
+  "donor_flips_own_does_not": 11,
+  "first_switch_mean_step": 2.546666666666667,
+  "first_switch_diff_vs_control": -0.013333333333333334
+ },
+ "real_p16": {
+  "n_flips_own": 12195,
+  "mean_lag_steps_when_both_flip": 0.013053115507757984,
+  "own_flips_donor_does_not": 14,
+  "donor_flips_own_does_not": 15,
+  "first_switch_mean_step": 2.433333333333333,
+  "first_switch_diff_vs_control": -0.12666666666666668
+ },
+ "real_p48": {
+  "n_flips_own": 11768,
+  "mean_lag_steps_when_both_flip": 0.008169517487873373,
+  "own_flips_donor_does_not": 17,
+  "donor_flips_own_does_not": 40,
+  "first_switch_mean_step": 2.56,
+  "first_switch_diff_vs_control": 0.0
+ },
+ "real_p96": {
+  "n_flips_own": 11789,
+  "mean_lag_steps_when_both_flip": 0.024533605928954767,
+  "own_flips_donor_does_not": 50,
+  "donor_flips_own_does_not": 36,
+  "first_switch_mean_step": 2.546666666666667,
+  "first_switch_diff_vs_control": -0.013333333333333334
+ }
+}

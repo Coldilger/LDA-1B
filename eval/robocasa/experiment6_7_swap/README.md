@@ -216,9 +216,71 @@ Check: wm_on 62/150 vs control 62/150, +0.0 pp [-8.7, +8.7], p = 1
    `real:+4`: 5-6x the reseeding floor; `real:+16` ~3x, `real:+48` and
    `real:+96` 4-5x); bank donors ~2x, own forecasts 1.1-1.6x.
 
-**Not settled.** Why `real:0` and `real:-12` hurt is untested. A hypothesis:
-a next observation equal to the present tells the inverse-dynamics task that
-nothing should move. It is also not separated from the change of input type:
-real frames enter as encoded images, forecasts as `video_gen()` tokens, and
-the horizons ahead lose 3-9 pp as well. A check is the size of the executed
-motion under `real:0` vs `control`.
+**Not settled:** why `real:0` and `real:-12` hurt. Diagnostics below.
+
+## Why do real frames without a future hurt? (2026-11-30, in progress)
+
+1. **The input route is not the cause.** `server_policy_probe.py`
+   (`PROBE_PANEL=1`, job 801432, 180 decisions, scenes 1000-1002): the
+   current frame given as encoded tokens and through the oracle path gives
+   the same action (mean distance 9e-6, largest single difference 1.9e-3,
+   vs 9.8e-3 to the own forecast's action).
+2. **No axis-order bug.** `video_gen` does not transpose the images to
+   channels-first, `predict_action` does (authors' commit 24a648c fixed only
+   the latter). The result is identical: the forecast is the same to the bit
+   with channels-first images (180 decisions), and `diag_axis.py` (job 801468)
+   shows that the DINOv3 processor gives the same pixels for both layouts
+   (difference 0; with height and width swapped it differs by 4.5).
+3. **The arm does not move less.** Saved records (`analyze_motion.py`,
+   `analyze_hand.py`; own and donor chunk on the same state and noise): the
+   donor's arm travel is 1.00 x the own chunk's in every condition, so a
+   "nothing should move" reading is not supported by the arm's path length.
+   The chunk end is 4% short along its own direction for `real:0`, `real:-12`
+   (3% `real:+4`, 0% `real:+16`).
+4. **The distance `d` is 87-100% hand dimensions** (a finger dimension is
+   +-1, so one flip is a distance of 2). Flips themselves are rare exceptions:
+   109 of 11,669 own hand flips are missing from the `real:0` chunk (20 the
+   other way), 64 of 11,560 for `real:-12` (5), 212 of 11,945 for `real:+4`
+   (11); other conditions are mostly balanced. So a missed hand opening or
+   closing is a candidate, but the records are observational.
+
+| condition | eps | arm travel ratio donor/own | arm 'along' | hand ratio | d^2 share arm / hand / waist | executed arm path vs control (same scenes) | executed hand path vs control |
+|---|---|---|---|---|---|---|---|
+| `control` | 150 | 1.000 | +0.000 | 1.000 | 0.00 / 0.00 / 0.00 | 1.000 | 1.000 |
+| `own_m2` | 150 | 0.999 | -0.001 | 0.998 | 0.00 / 1.00 / 0.00 | 1.000 | 0.998 |
+| `own_m1` | 150 | 1.000 | -0.000 | 0.998 | 0.00 / 1.00 / 0.00 | 1.000 | 1.005 |
+| `own_p1` | 150 | 1.000 | -0.001 | 1.001 | 0.13 / 0.87 / 0.00 | 1.002 | 0.988 |
+| `own_p2` | 150 | 1.000 | -0.001 | 0.998 | 0.07 / 0.93 / 0.00 | 1.001 | 0.980 |
+| `bank_same_task` | 150 | 1.000 | +0.001 | 0.997 | 0.01 / 0.99 / 0.00 | 1.000 | 1.001 |
+| `bank_other_scene` | 150 | 0.996 | -0.003 | 1.005 | 0.02 / 0.98 / 0.00 | 0.999 | 1.009 |
+| `real_m12` | 150 | 1.003 | -0.037 | 0.995 | 0.03 / 0.97 / 0.00 | 0.997 | 0.894 |
+| `real_0` | 150 | 1.001 | -0.040 | 0.992 | 0.02 / 0.98 / 0.00 | 0.997 | 0.908 |
+| `real_p4` | 150 | 1.005 | -0.029 | 0.976 | 0.01 / 0.99 / 0.00 | 1.002 | 0.949 |
+| `real_p16` | 150 | 1.009 | +0.002 | 1.002 | 0.02 / 0.98 / 0.00 | 1.007 | 1.010 |
+| `real_p48` | 150 | 1.008 | -0.004 | 1.011 | 0.04 / 0.96 / 0.00 | 1.003 | 0.949 |
+| `real_p96` | 150 | 1.011 | -0.005 | 1.007 | 0.11 / 0.89 / 0.00 | 1.010 | 0.944 |
+
+| condition | own hand flips | donor does not flip | donor flips, own does not | lag donor-own (steps, both flip) | first hand switch, mean step (control same scenes) | paired diff |
+|---|---|---|---|---|---|---|
+| `control` | 12113 | 0 | 0 | +0.00 | 2.6 | +0.0 |
+| `own_m1` | 12175 | 12 | 8 | +0.01 | 2.6 | +0.0 |
+| `own_p1` | 12083 | 4 | 9 | -0.00 | 2.5 | -0.1 |
+| `bank_same_task` | 12171 | 19 | 13 | +0.00 | 2.5 | -0.1 |
+| `bank_other_scene` | 12166 | 0 | 34 | -0.03 | 2.5 | -0.1 |
+| `real_m12` | 11560 | 64 | 5 | +0.06 | 2.6 | +0.1 |
+| `real_0` | 11669 | 109 | 20 | +0.07 | 2.6 | +0.1 |
+| `real_p4` | 11945 | 212 | 11 | +0.07 | 2.5 | -0.0 |
+| `real_p16` | 12195 | 14 | 15 | +0.01 | 2.4 | -0.1 |
+| `real_p48` | 11768 | 17 | 40 | +0.01 | 2.6 | +0.0 |
+| `real_p96` | 11789 | 50 | 36 | +0.02 | 2.5 | -0.0 |
+
+("First hand switch" in the second table is dominated by the initial hand
+command, 2.6 steps in every condition, and carries no information.)
+
+**Direct test (running, fixed before seeing outcomes).** Execute the action
+of `real:0` in only some dimensions and the own action in the others, closed
+loop, 150 scenes each, same seeds (`PROBE_MIX=hand` / `arm`, labels
+`exp67mix_hand`, `exp67mix_arm`, jobs 801469-801474, `analyze_mix.py`). If
+the loss sits in the hand dimensions, `hand` should be near `real:0`
+(35/150) and `arm` near `control` (62/150), and vice versa. The server
+asserts at every decision that the rebuilt own chunk equals the recorded one.

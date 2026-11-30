@@ -19,6 +19,7 @@
 #   ENV_TASK    default PnPCupToDrawerClose; PnPMilkToMicrowaveClose for the
 #               other-scene bank (SWAP=control, LABEL=exp67bank_other)
 #   LABEL       default exp67_<swap> (':' -> '_', '+' -> 'p', '-' -> 'm')
+#   SERVER_PY   default server_policy_swap.py; server_policy_probe.py with PROBE_MIX / PROBE_PANEL (diagnostic)
 #   BANK_STORE  1: save own forecasts (control run -> bank:same_task; bank run)
 #   BANK_SAME, BANK_OTHER  bank dirs (default outputs/exp67/banks/exp67_control, .../exp67bank_other)
 # Outcomes: ../closed_loop/episodes/<LABEL>_<SEED_BASE>.txt (paired_stats_robocasa.py);
@@ -53,7 +54,7 @@ EXTRA="--records $STORE/records/${LABEL}_${SEED_BASE}"
 EXTRA="$EXTRA --bank_same ${BANK_SAME:-$STORE/banks/exp67_control} --bank_other ${BANK_OTHER:-$STORE/banks/exp67bank_other}"
 
 cd "$LDA_ROOT"
-/home/3295540/.conda/envs/lda_eval/bin/python "$HERE/server_policy_swap.py" --ckpt_path "$CKPT" --port "$PORT" \
+/home/3295540/.conda/envs/lda_eval/bin/python "$HERE/${SERVER_PY:-server_policy_swap.py}" --ckpt_path "$CKPT" --port "$PORT" \
   --swap "$SWAP" --seed_base "$SEED_BASE" $EXTRA > "$SERVER_LOG" 2>&1 &
 SERVER_PID=$!
 for i in $(seq 1 180); do
