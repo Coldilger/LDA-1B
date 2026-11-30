@@ -1,5 +1,17 @@
 # Experiment 2: Oracle injection — LDA-1B
 
+> **Withdrawn 2026-12-01.** The L1 distances below average over the action
+> head's full 16 x 138 output. RoboCasa uses 29 of these dimensions; the other
+> 109 are padding that keeps the initial noise (std 1.01, checked on the
+> Experiment 1 internals records), drawn anew for every call. For the padding
+> alone, two draws differ by E|N - N'| = 1.13 and one draw from zero by
+> E|N| = 0.80, i.e. 0.89 and 0.63 after weighting by 109/138: the reported
+> 0.900 and 0.753, with their tiny spread, are what the padding gives. They do
+> not measure the policy; recompute on the 29 used dimensions with matched
+> seeds before citing. The executed-dims numbers are in
+> `../../robocasa/internals/README.md` and `../../robocasa/experiment6_7_swap/`.
+
+
 **Status: done, both halves. Live probe via RoboCasa. Both oracle and
 world-model conditions are worse than a trivial zero-action baseline at
 matching what the real policy actually does — not just "doesn't help,"
