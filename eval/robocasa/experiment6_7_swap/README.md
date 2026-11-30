@@ -151,15 +151,74 @@ each; `jobs_smoke.txt`, labels `exp67smoke_*`, `exp67smoke2_*`):** all
 `lda67_*` in `~/slurm_util/queue_done.txt`):** 13 conditions × scene sets
 1000/2000/3000 × 50 episodes, plus the other-scene bank (`exp67bank_other`,
 `PnPMilkToMicrowaveClose`); `real:+48` and `real:+96` split into 25-episode
-jobs (seed bases x000, x025). `bank:same_task` and `bank:other_scene` are
+jobs (seed bases x000, x025). **Finished 2026-11-29.** `bank:same_task` and `bank:other_scene` are
 queued by `~/slurm_util/gate_exp67lda.sh` once both banks hold 150
 episodes. Analysis: `python analyze_exp67.py`.
 
-**Interim (2026-11-28 23:45, 11 of 42 phase-A jobs done; not results).**
-`control` reproduces the own action exactly (d = 0 over 6,000 decisions)
-and is 44/100 vs world-model-on 40/100 on the same scenes (p = 0.57).
-Closed loop so far, paired with `control`: `own:+1` +2.0 pp (n = 50),
-`real:+48` +0.0 pp (n = 50), `real:+96` +10.0 pp [−4, +24] (n = 50,
-p = 0.30); none significant. Single decision: own forecasts from 1–2
-decisions later move the action little above the floor (+0.0007), real
-frames 48/96 steps ahead by +0.006–0.007 (3–4× the floor).
+## Results (2026-11-30; all 48 jobs `CLIENT_EXIT=0`, 150 episodes per condition)
+
+Check: wm_on 62/150 vs control 62/150, +0.0 pp [-8.7, +8.7], p = 1
+
+### Closed loop, paired with `control`
+
+| condition | point | n | control | condition | diff [95% CI] | McNemar p | Holm p | lost / gained |
+|---|---|---|---|---|---|---|---|---|
+| `own_m2` own forecast, 2 decisions earlier | 6 | 150 | 62 | 66 | +2.7 pp [-3.3, +8.7] | 0.503 | 1 | 8 / 12 |
+| `own_m1` own forecast, 1 decision earlier | 6 | 150 | 62 | 57 | -3.3 pp [-10.0, +3.3] | 0.424 | 1 | 15 / 10 |
+| `own_p1` own forecast, 1 decision later (lookahead) | 6 | 150 | 62 | 56 | -4.0 pp [-12.0, +4.0] | 0.418 | 1 | 22 / 16 |
+| `own_p2` own forecast, 2 decisions later (lookahead) | 6 | 150 | 62 | 59 | -2.0 pp [-10.0, +6.0] | 0.743 | 1 | 20 / 17 |
+| `bank_same_task` same task, another scene of the set | 1 | 150 | 62 | 56 | -4.0 pp [-10.7, +2.7] | 0.362 | 1 | 18 / 12 |
+| `EXP8_AB` same scene, another task (Experiment 8, AB) | 1 | 150 | 62 | 62 | +0.0 pp [-8.7, +8.7] | 1 | 1 | 23 / 23 |
+| `bank_other_scene` other scene and task (milk to microwave) | 1 | 150 | 62 | 57 | -3.3 pp [-10.7, +4.0] | 0.487 | 1 | 19 / 14 |
+| `real_m12` real frame t-12 (previous decision) | 6 | 150 | 62 | 32 | -20.0 pp [-29.3, -10.7] | 7.33e-05 | 0.000953 | 43 / 13 |
+| `real_0` real frame t (now) | 6 | 150 | 62 | 35 | -18.0 pp [-26.0, -10.0] | 9.85e-05 | 0.00118 | 37 / 10 |
+| `real_p4` real frame t+4 | 6 | 150 | 62 | 49 | -8.7 pp [-16.7, -0.7] | 0.0596 | 0.655 | 27 / 14 |
+| `real_p16` real frame t+16 (trained horizon, oracle) | 6 | 150 | 62 | 52 | -6.7 pp [-14.0, +0.7] | 0.121 | 1 | 22 / 12 |
+| `real_p48` real frame t+48 | 6 | 150 | 62 | 52 | -6.7 pp [-14.7, +0.7] | 0.132 | 1 | 23 / 13 |
+| `real_p96` real frame t+96 | 6 | 150 | 62 | 57 | -3.3 pp [-12.7, +6.0] | 0.59 | 1 | 30 / 25 |
+
+### Single decision (same state, same action noise)
+
+| condition | episodes | decisions | d(donor, own) | floor d(own2, own) | donor − floor [95% CI] | token change donor / reseed | fallback | s / decision |
+|---|---|---|---|---|---|---|---|---|
+| `control` | 150 | 9000 | 0.0000 | 0.0023 | -0.0023 [-0.0027, -0.0019] | 0.00 / 0.30 | 0.0% | 0.96 |
+| `own_m2` | 150 | 9000 | 0.0029 | 0.0021 | +0.0008 [+0.0002, +0.0017] | 0.34 / 0.30 | 3.3% | 0.94 |
+| `own_m1` | 150 | 9000 | 0.0022 | 0.0020 | +0.0002 [-0.0001, +0.0004] | 0.32 / 0.30 | 1.7% | 0.97 |
+| `own_p1` | 150 | 9000 | 0.0028 | 0.0019 | +0.0008 [+0.0005, +0.0012] | 0.32 / 0.30 | 1.7% | 0.86 |
+| `own_p2` | 150 | 9000 | 0.0027 | 0.0018 | +0.0009 [+0.0006, +0.0012] | 0.34 / 0.29 | 3.3% | 0.86 |
+| `bank_same_task` | 150 | 9000 | 0.0045 | 0.0020 | +0.0025 [+0.0019, +0.0033] | 0.63 / 0.29 | 0.0% | 0.95 |
+| `bank_other_scene` | 150 | 9000 | 0.0046 | 0.0018 | +0.0027 [+0.0021, +0.0035] | 0.59 / 0.30 | 0.0% | 0.96 |
+| `real_m12` | 150 | 9000 | 0.0127 | 0.0023 | +0.0104 [+0.0090, +0.0120] | 0.45 / 0.30 | 1.7% | 0.95 |
+| `real_0` | 150 | 9000 | 0.0138 | 0.0025 | +0.0113 [+0.0097, +0.0133] | 0.44 / 0.30 | 0.0% | 0.97 |
+| `real_p4` | 150 | 9000 | 0.0154 | 0.0026 | +0.0127 [+0.0090, +0.0180] | 0.46 / 0.30 | 0.0% | 0.95 |
+| `real_p16` | 150 | 9000 | 0.0054 | 0.0019 | +0.0035 [+0.0030, +0.0041] | 0.45 / 0.29 | 1.7% | 0.95 |
+| `real_p48` | 150 | 9000 | 0.0083 | 0.0020 | +0.0064 [+0.0056, +0.0073] | 0.46 / 0.30 | 5.0% | 0.95 |
+| `real_p96` | 150 | 9000 | 0.0091 | 0.0019 | +0.0072 [+0.0065, +0.0080] | 0.47 / 0.30 | 11.7% | 0.96 |
+
+(`EXP8_AB` is Experiment 8's own run, not rerun here.)
+
+**What this shows.**
+1. **Replaced or re-timed forecasts do not measurably change success.** Own
+   forecasts 1-2 decisions earlier or later, another scene's forecast and
+   another task's forecast are all within -4.0 ... +2.7 pp of `control`,
+   p >= 0.36. The intervals allow losses of up to 12 pp, so this bounds the
+   effect, it does not show that there is none.
+2. **Real frames that contain no future cost success.** The current frame
+   (`real:0`) -18.0 pp [-26.0, -10.0], Holm p = 0.0012, and the previous
+   decision's frame (`real:-12`) -20.0 pp [-29.3, -10.7], Holm p = 0.00095,
+   are the only two conditions that survive the correction. So in this mode
+   the content of the next-observation slot can change success, unlike in
+   F1-VLA, where no replacement did.
+3. **The true future does not help.** The frame at the trained horizon
+   (`real:+16`, oracle) is -6.7 pp [-14.0, +0.7], p = 0.12, i.e. not above
+   the own forecast; `real:+4` is -8.7 pp, unadjusted p = 0.060.
+4. Single decision: real frames move the action most (`real:-12`, `real:0`,
+   `real:+4`: 5-6x the reseeding floor; `real:+16` ~3x, `real:+48` and
+   `real:+96` 4-5x); bank donors ~2x, own forecasts 1.1-1.6x.
+
+**Not settled.** Why `real:0` and `real:-12` hurt is untested. A hypothesis:
+a next observation equal to the present tells the inverse-dynamics task that
+nothing should move. It is also not separated from the change of input type:
+real frames enter as encoded images, forecasts as `video_gen()` tokens, and
+the horizons ahead lose 3-9 pp as well. A check is the size of the executed
+motion under `real:0` vs `control`.
