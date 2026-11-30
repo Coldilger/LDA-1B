@@ -56,6 +56,26 @@ p = 0.58.
 
 ## Action branch: the forecast slot barely changes the action
 
+> **Correction 2026-12-01.** The action numbers below are relative L2 over the
+> head's full 16 x 138 output. Only 29 of the 138 dimensions are used (arms 14,
+> hands 12, waist 3) and 12 of 16 steps executed; the other 109 dimensions
+> are padding that keeps the initial noise (89.5% of the squared norm). It
+> dilutes every percentage, and the "133% between consecutive decisions"
+> reference is mostly the distance between two noise draws. On the executed
+> 12 x 29 (`analyze_executed.py`, job 745580, 180 decisions, 3 scenes; change
+> vs the `policy` path): wm_on mean 0.22% / median 0.14% / max 5.9%; oracle
+> 0.89% / 0.14% / 48.1%; zero 0.16% / 0.11% / 5.9%; noise 0.48% / 0.11% /
+> 34.2%; shuffle 0.23% / 0.14% / 5.9%; curr_zero 1.81% / 0.70% / 34.8%;
+> img_stale 19.6% / 0.11% / 124%; consecutive decisions 15.6% / 1.0%.
+> The typical change stays small, but the tail is not: single decisions change
+> by tens of percent, and the closed loop can depend on those (Experiments
+> 6-7: `real:0` changes the action by 0.06% in the median and 33% at the 99th
+> percentile of 9000 decisions, and costs 18 pp). So "the action head is almost
+> independent of the next-observation slot" holds for the typical decision
+> only; it does not show that the slot cannot matter for success. Actions are
+> absolute joint targets, so percentages are not comparable to F1-VLA's
+> (normalised deltas).
+
 Relative L2 change of the 16x138 action chunk vs the `policy` path on the
 same state (normalized action units, mean |a| = 0.75):
 
