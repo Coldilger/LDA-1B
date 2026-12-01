@@ -1,0 +1,33 @@
+padding check: policy vs wm_on on dims 29:138, max |diff| per decision, max: 0.1766184 | std of dims 29: over decisions 1.0131206512451172
+share of the squared norm in dims 29:138: 0.895
+
+| condition | n | mean | median | p90 | max | vs wm_on mean | all-dims mean (old metric) |
+|---|---|---|---|---|---|---|---|
+| wm_on | 605 | 0.31% | 0.14% | 0.18% | 39.7% | 0.00% | 0.10% |
+| real0 | 605 | 1.02% | 0.13% | 0.23% | 76.7% | 0.94% | 0.43% |
+| oracle | 605 | 0.70% | 0.13% | 0.18% | 49.1% | 0.63% | 0.33% |
+| zero | 605 | 0.25% | 0.09% | 0.11% | 35.7% | 0.26% | 0.08% |
+| noise | 605 | 0.33% | 0.10% | 0.12% | 41.9% | 0.40% | 0.15% |
+| shuffle | 545 | 0.40% | 0.15% | 0.19% | 52.4% | 0.36% | 0.13% |
+| curr_zero | 605 | 1.56% | 0.68% | 0.86% | 64.4% | 1.70% | 0.58% |
+| curr_noise | 605 | 1.38% | 0.63% | 0.90% | 113.7% | 1.45% | 0.51% |
+| curr_stale | 550 | 0.19% | 0.03% | 0.10% | 38.4% | 0.43% | 0.07% |
+| curr_other | 545 | 0.17% | 0.06% | 0.08% | 30.5% | 0.24% | 0.07% |
+| img_stale | 550 | 16.80% | 0.31% | 85.03% | 142.7% | 16.85% | 6.27% |
+| img_other | 545 | 23.43% | 4.07% | 108.76% | 128.7% | 23.45% | 8.76% |
+decisions 0-4: wm_on 0.18% oracle 0.45% curr_zero 2.42% img_stale nan% img_other 18.55%
+decisions 5-14: wm_on 0.53% oracle 1.27% curr_zero 2.68% img_stale 24.63% img_other 22.92%
+decisions 15-29: wm_on 0.14% oracle 0.77% curr_zero 1.69% img_stale 37.57% img_other 34.02%
+decisions 30-59: wm_on 0.34% oracle 0.51% curr_zero 0.97% img_stale 3.80% img_other 19.21%
+consecutive decisions, executed dims: median 1.0 % mean 15.4 % | all dims median 133.4 %
+
+| condition | keys change vs wm_on | values change vs wm_on | next-obs tokens change vs wm_on | next-obs share of merger output | attention reg / obs / action stream |
+|---|---|---|---|---|---|
+| wm_on | 0.000 | 0.000 | 0.000 | 0.283 | 0.158 / 0.416 / 0.426 |
+| policy | 0.119 | 0.127 | 0.931 | 0.051 | 0.155 / 0.420 / 0.425 |
+| real0 | 0.120 | 0.129 | 0.470 | 0.302 | 0.155 / 0.422 / 0.423 |
+| oracle | 0.123 | 0.132 | 0.483 | 0.302 | 0.155 / 0.422 / 0.423 |
+| zero | 0.130 | 0.138 | 1.000 | 0.000 | 0.154 / 0.421 / 0.425 |
+| noise | 0.202 | 0.218 | 1.415 | 0.308 | 0.153 / 0.423 / 0.425 |
+| shuffle | 0.129 | 0.139 | 0.638 | 0.284 | 0.157 / 0.417 / 0.426 |
+ANALYZE_EXIT=0

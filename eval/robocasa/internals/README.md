@@ -155,3 +155,35 @@ The paired closed-loop protocol pairs scenes, not trajectories, so it is not
 affected. Episodes always run the full 720 steps (180 = 3 × 60 decisions in
 both runs, despite the successes), so the "same episode" / "another episode"
 lags above are correct.
+
+## Keys and values of the observation tokens (job 801737, 2026-12-01)
+
+Ten scenes (1000-1009, 605 decisions, 4/10 successes; `internals_kv.slurm`,
+`../server_policy_internals_kv.py`, `python analyze_executed.py
+records_kv-801737.npz`, output `kv_analyze-802896.out`). Executed dims only
+(12 x 29). K/V change = relative L2 of the observation tokens' keys / values
+against `wm_on`, mean over blocks, first denoising step.
+
+| condition | keys | values | next-obs tokens | next-obs share of merger output | attention reg / obs / action stream |
+|---|---|---|---|---|---|
+| policy | 0.119 | 0.127 | 0.931 | 0.051 | 0.155 / 0.420 / 0.425 |
+| real0 | 0.120 | 0.129 | 0.470 | 0.302 | 0.155 / 0.422 / 0.423 |
+| oracle | 0.123 | 0.132 | 0.483 | 0.302 | 0.155 / 0.422 / 0.423 |
+| zero | 0.130 | 0.138 | 1.000 | 0.000 | 0.154 / 0.421 / 0.425 |
+| noise | 0.202 | 0.218 | 1.415 | 0.308 | 0.153 / 0.423 / 0.425 |
+| shuffle | 0.129 | 0.139 | 0.638 | 0.284 | 0.157 / 0.417 / 0.426 |
+| wm_on (reference) | 0 | 0 | 0 | 0.283 | 0.158 / 0.416 / 0.426 |
+
+The replacement reaches the keys and values: they change by 12-22% of the
+reference. The attention shares do not move (<= 0.005). Actions (change vs
+`policy`, 605 decisions): wm_on mean 0.31% / median 0.14% / max 39.7%; real0
+1.02 / 0.13 / 76.7; oracle 0.70 / 0.13 / 49.1; zero 0.25 / 0.09 / 35.7; noise
+0.33 / 0.10 / 41.9; shuffle 0.40 / 0.15 / 52.4; consecutive decisions median
+1.0%, mean 15.4%. The typical change is small for every condition; the tail is
+tens of percent. The closed loop depends on it (Experiments 6-7).
+
+**Caveat.** 605 records are not exactly 10 x 60: the client calls the server
+once more per episode (gymnasium autoreset), so each episode has one boundary
+record, and the lag-60 shuffle is off by one there. It is not corrected here
+(it is a small share of the records; the statement "an episode has 60
+decisions, the lags are correct" earlier in this file is therefore not exact).

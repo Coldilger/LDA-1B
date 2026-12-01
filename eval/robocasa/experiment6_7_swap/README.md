@@ -277,10 +277,31 @@ Check: wm_on 62/150 vs control 62/150, +0.0 pp [-8.7, +8.7], p = 1
 ("First hand switch" in the second table is dominated by the initial hand
 command, 2.6 steps in every condition, and carries no information.)
 
-**Direct test (running, fixed before seeing outcomes).** Execute the action
-of `real:0` in only some dimensions and the own action in the others, closed
-loop, 150 scenes each, same seeds (`PROBE_MIX=hand` / `arm`, labels
-`exp67mix_hand`, `exp67mix_arm`, jobs 801469-801474, `analyze_mix.py`). If
-the loss sits in the hand dimensions, `hand` should be near `real:0`
-(35/150) and `arm` near `control` (62/150), and vice versa. The server
-asserts at every decision that the rebuilt own chunk equals the recorded one.
+**Direct test (predictions fixed before seeing outcomes; done 2026-12-01).**
+The action of `real:0` was executed only in some dimensions and the own action
+in the others, closed loop, 150 scenes each, same seeds (jobs 801469-801474,
+all complete; the server asserts at every decision that the rebuilt own chunk
+equals the recorded one, no assertion failed). `hand` = dims 14-25 from
+`real:0`; `arm` = dims 0-13 (arms) **and 26-28 (waist)** from `real:0`.
+Prediction: if the loss sits in the hand, `hand` is near `real:0` (35/150) and
+`arm` near `control` (62/150), and vice versa. `python analyze_mix.py`:
+
+| executed from `real:0` | paired with | base | condition | diff [95% CI] | p | Holm p | lost / gained |
+|---|---|---|---|---|---|---|---|
+| hand dims | `control` | 62 | 59 | -2.0 pp [-6.7, +3.3] | 0.607 | 0.607 | 9 / 6 |
+| hand dims | `real:0` | 35 | 59 | +16.0 pp [+8.0, +24.0] | 0.000388 | 0.00116 | 10 / 34 |
+| arm + waist dims | `control` | 62 | 30 | -21.3 pp [-30.0, -13.3] | 3.3e-06 | 1.3e-05 | 40 / 8 |
+| arm + waist dims | `real:0` | 35 | 30 | -3.3 pp [-7.3, +0.0] | 0.18 | 0.359 | 7 / 2 |
+
+**The loss sits in the arm + waist dimensions, not in the hand.** The arm/waist
+part of the `real:0` action reproduces the whole drop; the hand part alone does
+not differ measurably from `control`. The guess above (a missed hand opening or
+closing) is rejected, although the hand carries 98% of d^2: distance in action
+space is a poor guide to what the closed loop depends on. Arms and waist were
+not separated. *Why* the arm/waist command is worse is not shown: the chunk end
+is ~4% short along its own direction (item 3), which fits a reading "the arm
+stops short", but no test of it was run.
+
+The `real:0` action and the own action come from the same state and noise only
+at the same decision; the mixed runs therefore differ from both reference runs
+in their trajectory after the first decision, as every closed-loop condition does.
