@@ -182,8 +182,15 @@ reference. The attention shares barely move (<= 0.007). Actions (change vs
 1.0%, mean 15.4%. The typical change is small for every condition; the tail is
 tens of percent. The closed loop depends on it (Experiments 6-7).
 
-**Caveat.** 605 records are not exactly 10 x 60: the client calls the server
-once more per episode (gymnasium autoreset), so each episode has one boundary
-record, and the lag-60 shuffle is off by one there. It is not corrected here
-(it is a small share of the records; the statement "an episode has 60
-decisions, the lags are correct" earlier in this file is therefore not exact).
+**Cleaned (2026-12-01, `analyze_executed_clean.py`, `kv_clean-803429.out`).**
+The client makes 61 calls per episode, so the 9 records with index % 61 == 60 are
+terminal calls whose "next frame" is the reset frame. Without them (596
+decisions, shuffle 536) the numbers are almost the same: K/V as above within
+0.001, next-observation share of the merger output 28% (forecast) / 30% (real) /
+5% (placeholder). Cosine of the forecast tokens: to the real next frame 0.87, to
+the current frame 0.87; current to real next frame 0.97. Actions vs `policy`
+(median / p99 / max; decisions > 5%): wm_on 0.14% / 1.4% / 39.7% (5), oracle
+0.13 / 29.1 / 49.1 (13), zero 0.09 / 0.4 / 35.7 (4), noise 0.10 / 2.3 / 41.9
+(5), shuffle 0.15 / 1.8 / 52.4 (5), real0 0.13 / 39.6 / 76.7 (18); consecutive
+decisions median 0.97%. No NaN. The earlier "up to 6% for forecast, zero and
+shuffle" (3 scenes, 180 decisions) understated the tail.

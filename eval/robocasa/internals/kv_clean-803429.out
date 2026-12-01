@@ -1,0 +1,31 @@
+n 605 keys ['conditions', 'cos_oracle_vs_curr', 'cos_wm_vs_curr', 'cos_wm_vs_oracle', 'curr_stats', 'decision', 'future_obs_index', 'imagined_shape', 'perturb_effect_per_pos', 'perturb_repeat_noise', 'rel_l2_wm_vs_oracle', 'rng_untouched'] cond ['curr_noise', 'curr_self', 'curr_zero', 'noise', 'oracle', 'policy', 'real0', 'wm_on', 'zero']
+policy cond keys ['action', 'action_nan', 'attn', 'kv_rel_to_wm_on', 'merger', 'next_rel_to_wm_on', 'next_stats']
+mean consecutive change at i%61==59/60/0: [0.009, 0.009, 1.052, 0.11, 0.093] elsewhere median 0.0097
+kept 596 of 605
+consecutive decisions: median 0.97% mean 14.0%
+| condition | n | mean | median | p90 | p99 | max | >5% of decisions | K | V | next-obs share merger | next tok change | reg/obs/act |
+| wm_on | 596 | 0.31% | 0.14% | 0.18% | 1.4% | 39.7% | 5 | 0.000 | 0.000 | 0.283 | 0.000 | 0.158 / 0.416 / 0.426 |
+| real0 | 596 | 1.03% | 0.13% | 0.23% | 39.6% | 76.7% | 18 | 0.120 | 0.129 | 0.302 | 0.472 | 0.155 / 0.422 / 0.423 |
+| oracle | 596 | 0.70% | 0.13% | 0.17% | 29.1% | 49.1% | 13 | 0.122 | 0.131 | 0.302 | 0.480 | 0.155 / 0.422 / 0.423 |
+| zero | 596 | 0.25% | 0.09% | 0.11% | 0.4% | 35.7% | 4 | 0.130 | 0.138 | 0.000 | 1.000 | 0.154 / 0.421 / 0.425 |
+| noise | 596 | 0.33% | 0.10% | 0.12% | 2.3% | 41.9% | 5 | 0.202 | 0.218 | 0.308 | 1.415 | 0.153 / 0.423 / 0.425 |
+| shuffle | 536 | 0.40% | 0.15% | 0.19% | 1.8% | 52.4% | 5 | 0.129 | 0.139 | 0.284 | 0.637 | 0.157 / 0.417 / 0.426 |
+policy merger share 0.051 K/V [0.118 0.127]
+nan any: False
+field cos_oracle_vs_curr float 0.9283482432365417
+field cos_wm_vs_curr float 0.7470980882644653
+field cos_wm_vs_oracle float 0.7562358975410461
+field decision int 0
+field future_obs_index int 16
+field imagined_shape list [1, 201, 384]
+field perturb_repeat_noise float 0.0
+field rel_l2_wm_vs_oracle float 0.6719850301742554
+field rng_untouched bool True
+merger keys ['curr_channels', 'input_shape', 'next_channels', 'next_share', 'norm_from_curr', 'norm_from_next'] next stats {'merger': (), 'next_stats': (), 'action_nan': 0, 'kv_rel_to_wm_on': (), 'next_rel_to_wm_on': 0.9295831918716431}
+wm_on action_nan 0.0
+wm_on next_rel_to_wm_on 0.0
+cos_wm_vs_oracle mean 0.871 median 0.927
+cos_wm_vs_curr mean 0.873 median 0.93
+cos_oracle_vs_curr mean 0.973 median 0.992
+rel_l2_wm_vs_oracle mean 0.443 median 0.372
+ANALYZE_EXIT=0
