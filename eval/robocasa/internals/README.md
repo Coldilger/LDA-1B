@@ -175,7 +175,7 @@ against `wm_on`, mean over blocks, first denoising step.
 | wm_on (reference) | 0 | 0 | 0 | 0.283 | 0.158 / 0.416 / 0.426 |
 
 The replacement reaches the keys and values: they change by 12-22% of the
-reference. The attention shares do not move (<= 0.005). Actions (change vs
+reference. The attention shares barely move (<= 0.007). Actions (change vs
 `policy`, 605 decisions): wm_on mean 0.31% / median 0.14% / max 39.7%; real0
 1.02 / 0.13 / 76.7; oracle 0.70 / 0.13 / 49.1; zero 0.25 / 0.09 / 35.7; noise
 0.33 / 0.10 / 41.9; shuffle 0.40 / 0.15 / 52.4; consecutive decisions median
