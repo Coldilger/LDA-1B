@@ -20,7 +20,9 @@
 #   CONDITION=wmvg      eval/robocasa/server_policy_wm_steps.py, Experiment 9:
 #                       VG_STEPS forecast denoising steps (0 = baseline path),
 #                       every decision timed; LABEL defaults to wmvg${VG_STEPS}
-# Optional: N_EPISODES (default 50), LABEL.
+# Optional: N_EPISODES (default 50), LABEL, ENV_TASK (default the cup-to-drawer
+# task of all earlier runs; point 10 runs other GR1 tasks, e.g.
+# PnPPotatoToMicrowaveClose).
 # Per-episode outcomes go to closed_loop/episodes/<label>_<base>.txt as
 # "<k> <scene seed> <success>"; compare with closed_loop/paired_stats_robocasa.py.
 set -u
@@ -58,7 +60,7 @@ ROBOCASA_ROOT=/mnt/beegfsnew/scratch/3295540/robocasa-eval/robocasa-gr1-tabletop
 # its two finetunes (.../<run>/final_model/pytorch_model.pt; config and
 # statistics are read from <run>/, two levels up, as for the default).
 CKPT="${CKPT:-$LDA_ROOT/checkpoints/LDA-robocasa_run/checkpoints/LDA-robocasa.pt}"
-echo "CKPT=$CKPT"
+echo "CKPT=$CKPT ENV_TASK=${ENV_TASK:-PnPCupToDrawerClose}"
 PORT=$((20000 + SLURM_JOB_ID % 20000))   # unique per job: two jobs may share a node
 SERVER_LOG=$OUT/server-${SLURM_JOB_ID}.log
 mkdir -p "$OUT/episodes"
@@ -80,7 +82,7 @@ done
 export PYTHONPATH="$LDA_ROOT:$ROBOCASA_ROOT:${PYTHONPATH:-}"
 /home/3295540/.conda/envs/robocasa/bin/python \
   eval/robocasa/launcher/run_client.py \
-  --args.env_name gr1_unified/PnPCupToDrawerClose_GR1ArmsAndWaistFourierHands_Env \
+  --args.env_name gr1_unified/${ENV_TASK:-PnPCupToDrawerClose}_GR1ArmsAndWaistFourierHands_Env \
   --args.port "$PORT" \
   --args.n_episodes "$N_EPISODES" \
   --args.n_envs 1 \

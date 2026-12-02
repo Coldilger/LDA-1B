@@ -1,0 +1,10 @@
+t10potato_baseline 1000 805245
+t10potato_wm_on 1000 805246
+t10bottle_baseline 1000 805247
+t10bottle_wm_on 1000 805248
+t10platebowl_baseline 1000 805249
+t10platebowl_wm_on 1000 805250
+t10traypot_baseline 1000 805251
+t10traypot_wm_on 1000 805252
+t10boardbasket_baseline 1000 805253
+t10boardbasket_wm_on 1000 805254
