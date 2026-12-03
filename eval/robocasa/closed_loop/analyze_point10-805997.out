@@ -1,0 +1,16 @@
+| task | type | n | no forecast | forecast on | paired diff [95% CI] | discordant (no-fc only / fc only) | McNemar p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| CupToDrawer | place-and-close | 150 | 67/150 = 45% | 62/150 = 41% | -3.3 pp [-12.7, +6.0] | 29 / 24 | 0.583 | 1.000 |
+| PotatoToMicrowave | place-and-close | 50 | 19/50 = 38% | 22/50 = 44% | +6.0 pp [-8.0, +22.0] | 6 / 9 | 0.607 | 1.000 |
+| BottleToCabinet | place-and-close | 50 | 37/50 = 74% | 31/50 = 62% | -12.0 pp [-24.0, +0.0] | 8 / 2 | 0.109 | 0.656 |
+| PlateToBowl | pick-and-place | 50 | 26/50 = 52% | 25/50 = 50% | -2.0 pp [-20.0, +16.0] | 11 / 10 | 1.000 | 1.000 |
+| TrayToPot | pick-and-place | 50 | 19/50 = 38% | 21/50 = 42% | +4.0 pp [-10.0, +18.0] | 6 / 8 | 0.791 | 1.000 |
+| CuttingboardToBasket | pick-and-place | 50 | 30/50 = 60% | 27/50 = 54% | -6.0 pp [-26.0, +14.0] | 15 / 12 | 0.701 | 1.000 |
+
+| type | tasks | pairs | no forecast | forecast on | paired diff, task-weighted [95% CI] | discordant | McNemar p (pooled) |
+|---|---|---|---|---|---|---|---|
+| place-and-close | 3 | 250 | 123/250 = 49.2% | 115/250 = 46.0% | -3.1 pp [-10.2, +4.0] | 43 / 35 | 0.428 |
+| pick-and-place | 3 | 150 | 75/150 = 50.0% | 73/150 = 48.7% | -1.3 pp [-11.3, +8.7] | 32 / 30 | 0.899 |
+
+interaction (place-and-close effect - pick-and-place effect): -1.8 pp [bootstrap 95%: -14.2, +10.4], two-sided bootstrap p = 0.798
+ANALYZE_EXIT=0

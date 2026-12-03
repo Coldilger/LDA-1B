@@ -1,0 +1,160 @@
+{
+ "tasks": [
+  {
+   "task": "CupToDrawer",
+   "env": "PnPCupToDrawerClose",
+   "type": "place-and-close",
+   "n": 150,
+   "baseline": 67,
+   "wm_on": 62,
+   "diff_pp": -3.3333333333333326,
+   "ci_pp": [
+    -12.666666666666671,
+    6.0
+   ],
+   "baseline_only": 29,
+   "wm_on_only": 24,
+   "p": 0.5831321542611763,
+   "p_holm": 1.0
+  },
+  {
+   "task": "PotatoToMicrowave",
+   "env": "PnPPotatoToMicrowaveClose",
+   "type": "place-and-close",
+   "n": 50,
+   "baseline": 19,
+   "wm_on": 22,
+   "diff_pp": 6.0,
+   "ci_pp": [
+    -8.000000000000002,
+    21.999999999999996
+   ],
+   "baseline_only": 6,
+   "wm_on_only": 9,
+   "p": 0.60723876953125,
+   "p_holm": 1.0
+  },
+  {
+   "task": "BottleToCabinet",
+   "env": "PnPBottleToCabinetClose",
+   "type": "place-and-close",
+   "n": 50,
+   "baseline": 37,
+   "wm_on": 31,
+   "diff_pp": -12.0,
+   "ci_pp": [
+    -24.0,
+    0.0
+   ],
+   "baseline_only": 8,
+   "wm_on_only": 2,
+   "p": 0.109375,
+   "p_holm": 0.65625
+  },
+  {
+   "task": "PlateToBowl",
+   "env": "PosttrainPnPNovelFromPlateToBowlSplitA",
+   "type": "pick-and-place",
+   "n": 50,
+   "baseline": 26,
+   "wm_on": 25,
+   "diff_pp": -2.0000000000000018,
+   "ci_pp": [
+    -20.0,
+    16.000000000000004
+   ],
+   "baseline_only": 11,
+   "wm_on_only": 10,
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "task": "TrayToPot",
+   "env": "PosttrainPnPNovelFromTrayToPotSplitA",
+   "type": "pick-and-place",
+   "n": 50,
+   "baseline": 19,
+   "wm_on": 21,
+   "diff_pp": 3.9999999999999982,
+   "ci_pp": [
+    -10.000000000000004,
+    18.000000000000004
+   ],
+   "baseline_only": 6,
+   "wm_on_only": 8,
+   "p": 0.79052734375,
+   "p_holm": 1.0
+  },
+  {
+   "task": "CuttingboardToBasket",
+   "env": "PosttrainPnPNovelFromCuttingboardToBasketSplitA",
+   "type": "pick-and-place",
+   "n": 50,
+   "baseline": 30,
+   "wm_on": 27,
+   "diff_pp": -5.999999999999995,
+   "ci_pp": [
+    -26.0,
+    14.000000000000002
+   ],
+   "baseline_only": 15,
+   "wm_on_only": 12,
+   "p": 0.7011080384254456,
+   "p_holm": 1.0
+  }
+ ],
+ "types": {
+  "place-and-close": {
+   "n": 250,
+   "baseline": 123,
+   "wm_on": 115,
+   "baseline_wilson": [
+    43.06189740306896,
+    55.36231675253044
+   ],
+   "wm_on_wilson": [
+    39.92896616885707,
+    52.192104609139925
+   ],
+   "pooled_diff_pp": -3.1999999999999975,
+   "task_mean_diff_pp": -3.1111111111111107,
+   "task_mean_ci_pp": [
+    -10.222222222222223,
+    4.0
+   ],
+   "baseline_only": 43,
+   "wm_on_only": 35,
+   "p": 0.4282070357175808
+  },
+  "pick-and-place": {
+   "n": 150,
+   "baseline": 75,
+   "wm_on": 73,
+   "baseline_wilson": [
+    42.09887046908502,
+    57.901129530914986
+   ],
+   "wm_on_wilson": [
+    40.80157160222476,
+    56.598351435497165
+   ],
+   "pooled_diff_pp": -1.3333333333333308,
+   "task_mean_diff_pp": -1.3333333333333328,
+   "task_mean_ci_pp": [
+    -11.333333333333334,
+    8.666666666666666
+   ],
+   "baseline_only": 32,
+   "wm_on_only": 30,
+   "p": 0.899076313652859
+  }
+ },
+ "interaction": {
+  "diff_pp": -1.777777777777778,
+  "ci_pp": [
+   -14.222222222222225,
+   10.444444444444443
+  ],
+  "p_boot": 0.7976
+ }
+}
