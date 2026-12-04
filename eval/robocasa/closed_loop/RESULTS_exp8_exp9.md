@@ -75,3 +75,25 @@ forecast made under B moves the action as much as a re-drawn forecast
 under A; follow 0.01–0.03). The same picture as F1-VLA, the opposite of
 mimic-video. RoboCasa scores only task A, so the closed loop shows that A
 is carried out less often under B, not where the robot goes instead.
+
+### Limitation, and a check with an object that is present (2026-12-04)
+
+The cup scene has no second goal the model can carry out: no can is ever
+present (objects: the cup, 1–4 back-edge vegetables, 0–1 toaster, 0–1
+plant, the drawer), and RoboCasa scores only task A. B = "…pick up the
+**vegetable**, place it into the drawer and close the drawer" was tried as
+a B whose object is present: 6 episodes, text B / forecast B, seed base
+1000, per-object displacement logged (`LOG_OBJS=1`, `OBJ_LOG` in
+`launcher/seeded_episodes.py`; `episodes/cflBBveg_smoke_1000_objs.jsonl`,
+job 807130). The cup moved 9–53 cm in 6/6 episodes; a vegetable moved more
+than 1.5 cm in 1/6 (a potato, 70 cm, not visibly grasped in the video);
+task A succeeded in 1/6. The model does not follow this B either, so no
+full run was made.
+
+The forecast swap is small as well (`probe_1000_777251.jsonl`, bootstrap
+over decisions): the forecast under B differs from the forecast under A by
+0.165 [0.161, 0.169] (B = can) and 0.128 [0.124, 0.133] (B = close the
+drawer), relative L2, while a forecast under A with another noise seed
+differs by 0.296 [0.290, 0.302]. The experiment therefore shows that the
+text LDA-1B reads disturbs the action and the forecast does not, but not
+that either drives the robot towards B.

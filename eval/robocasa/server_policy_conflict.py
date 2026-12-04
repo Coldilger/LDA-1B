@@ -51,6 +51,11 @@ ALTS = {
     "can": lambda a: a.replace("the cup", "the can") if "the cup" in a else _prefix(a) + "pick up the can, place it into the drawer and close the drawer",
     # a different goal in the same scene
     "drawer": lambda a: _prefix(a) + "close the drawer",
+    # same sentence, a competing object that is in every scene: the task's
+    # distractors are 1-4 vegetables at the back edge of the counter
+    # (tabletop_drawer_pnp.DISTRACTOR_CONFIG); free bodies, most of them of
+    # graspable categories (2026-12-03)
+    "veg": lambda a: a.replace("the cup", "the vegetable") if "the cup" in a else _prefix(a) + "pick up the vegetable, place it into the drawer and close the drawer",
 }
 
 

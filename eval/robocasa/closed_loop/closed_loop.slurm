@@ -67,6 +67,8 @@ mkdir -p "$OUT/episodes"
 export EPISODE_SEED_BASE=$SEED_BASE
 export EPISODE_LOG=$OUT/episodes/${LABEL}_${SEED_BASE}.txt
 rm -f "$EPISODE_LOG"
+# LOG_OBJS=1: per-episode displacement of every scene object (Experiment 8)
+if [ -n "${LOG_OBJS:-}" ]; then export OBJ_LOG=$OUT/episodes/${LABEL}_${SEED_BASE}_objs.jsonl; rm -f "$OBJ_LOG"; fi
 export HF_HOME=/mnt/beegfsnew/scratch/3295540/hf_cache
 export DISPLAY=""
 
