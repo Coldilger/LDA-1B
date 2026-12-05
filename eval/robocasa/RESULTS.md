@@ -12,7 +12,7 @@ that works around an upstream import bug) lives outside this repo at
 out of git for size. The checkpoint (`Wayer2/LDA-robocasa`) is symlinked into
 this repo's own `checkpoints/LDA-robocasa_run/`, alongside `LDA-pretrain`.
 
-**By task type (2026-12-03):** Experiment 1 (forecast off vs. on) on six
+**By task type (2026-12-03; supplementary, separate task sample):** Experiment 1 (forecast off vs. on) on six
 trained tasks, three place-and-close and three pick-and-place: no effect on
 any task or type (place-and-close −3.1 pp [−10.2, +4.0], pick-and-place
 −1.3 pp [−11.3, +8.7]) — `closed_loop/RESULTS_by_task_type.md`.

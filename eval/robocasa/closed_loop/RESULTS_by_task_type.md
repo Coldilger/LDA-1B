@@ -1,5 +1,11 @@
 # LDA-1B on RoboCasa GR1: Experiment 1 by task and task type (advisor's point 10), 2026-12-03
 
+**Status (2026-12-05): supplementary.** The advisor's point 10 asks for a
+comparison by task type within the task samples the experiments use. LDA-1B's
+sample is one task (PnPCupToDrawerClose), so that comparison is not possible;
+the five tasks below are a separate sample, used in no other experiment, and
+the result is reported only as a supplementary check (thesis Section 4.5).
+
 Question: does the forecast's effect depend on the kind of task? Experiment 1
 (authors' policy without forecast vs. world-model-on: video_gen → inverse
 dynamics, our composition of two trained tasks) is repeated on five more of
