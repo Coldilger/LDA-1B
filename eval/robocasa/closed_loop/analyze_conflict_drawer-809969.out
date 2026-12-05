@@ -1,0 +1,64 @@
+### Single decisions (1219 decisions)
+
+noise floor d(AA2, AA) = 0.0019 [0.0016, 0.0024]; forecast change between seeds = 0.2958 [0.2897, 0.3022]
+
+| B | forecast change A→B | d(BB, AA) | d(AB, AA) | d(BA, BB) | follow(AB) | follow(BA) |
+|---|---|---|---|---|---|---|
+| can: "unlocked_waist: pick up the can, place it into the drawer and close the drawer" | 0.1650 [0.1610, 0.1687] | 0.0992 [0.0960, 0.1025] | 0.0017 [0.0013, 0.0023] | 0.0019 [0.0014, 0.0027] | 0.0143 [0.0132, 0.0157] | 0.0157 [0.0147, 0.0170] |
+| drawer: "unlocked_waist: close the drawer" | 0.1281 [0.1235, 0.1328] | 0.0401 [0.0374, 0.0430] | 0.0012 [0.0010, 0.0015] | 0.0014 [0.0011, 0.0017] | 0.0285 [0.0273, 0.0298] | 0.0301 [0.0288, 0.0315] |
+
+### Closed loop (B = drawer); text A / forecast A = wm_on
+
+#### wm_on vs cflABdrawer
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflABdrawer |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 16/50 |
+| 2000 | 50 | 21/50 | 23/50 |
+| 3000 | 50 | 22/50 | 22/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflABdrawer: 61/150 = 40.7% [Wilson 95%: 33.1, 48.7]
+paired difference: -0.7 pp [stratified bootstrap 95%: -8.7, +7.3]
+discordant pairs: wm_on-only 21, cflABdrawer-only 20; exact McNemar p = 1.0000
+```
+#### wm_on vs cflBAdrawer
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflBAdrawer |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 21/50 |
+| 2000 | 50 | 21/50 | 17/50 |
+| 3000 | 50 | 22/50 | 12/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflBAdrawer: 50/150 = 33.3% [Wilson 95%: 26.3, 41.2]
+paired difference: -8.0 pp [stratified bootstrap 95%: -18.0, +2.0]
+discordant pairs: wm_on-only 37, cflBAdrawer-only 25; exact McNemar p = 0.1619
+```
+#### wm_on vs cflBBdrawer
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflBBdrawer |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 22/50 |
+| 2000 | 50 | 21/50 | 18/50 |
+| 3000 | 50 | 22/50 | 19/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflBBdrawer: 59/150 = 39.3% [Wilson 95%: 31.9, 47.3]
+paired difference: -2.0 pp [stratified bootstrap 95%: -11.3, +7.3]
+discordant pairs: wm_on-only 27, cflBBdrawer-only 24; exact McNemar p = 0.7798
+```
+#### cflBBdrawer vs cflBAdrawer
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | cflBBdrawer | cflBAdrawer |
+|---|---|---|---|
+| 1000 | 50 | 22/50 | 21/50 |
+| 2000 | 50 | 18/50 | 17/50 |
+| 3000 | 50 | 19/50 | 12/50 |
+cflBBdrawer: 59/150 = 39.3% [Wilson 95%: 31.9, 47.3]
+cflBAdrawer: 50/150 = 33.3% [Wilson 95%: 26.3, 41.2]
+paired difference: -6.0 pp [stratified bootstrap 95%: -12.7, +0.7]
+discordant pairs: cflBBdrawer-only 18, cflBAdrawer-only 9; exact McNemar p = 0.1221
+```
+ANALYZE_EXIT=0

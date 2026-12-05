@@ -76,6 +76,26 @@ under A; follow 0.01–0.03). The same picture as F1-VLA, the opposite of
 mimic-video. RoboCasa scores only task A, so the closed loop shows that A
 is carried out less often under B, not where the robot goes instead.
 
+### Closed loop (B = close the drawer, 150 episodes per cell), 2026-12-05
+
+Jobs in `jobs_exp8_drawer.txt`; `analyze_conflict.py --alt drawer`
+(`analyze_conflict_drawer-809969.out`).
+
+| text read by the action head | forecast generated under | success (task A) | vs text A / forecast A [95% CI] |
+|---|---|---|---|
+| A | A (= world model on, Exp 1) | 62/150 = 41.3% [33.8, 49.3] | — |
+| A | B | 61/150 = 40.7% [33.1, 48.7] | −0.7 pp [−8.7, +7.3], p = 1.00 |
+| B | A | 50/150 = 33.3% [26.3, 41.2] | −8.0 pp [−18.0, +2.0], p = 0.16 |
+| B | B | 59/150 = 39.3% [31.9, 47.3] | −2.0 pp [−11.3, +7.3], p = 0.78 |
+
+text B / forecast B → text B / forecast A: −6.0 pp [−12.7, +0.7], p = 0.12.
+
+No cell differs significantly from the control. "Close the drawer" is the
+last subgoal of A, so text B does not pull the robot away from A (unlike
+B = can, −15 to −17 pp); swapping the forecast again changes nothing
+significant. This B cannot separate the two routes and is kept as a past
+run, not used in the summary.
+
 ### Limitation, and a check with an object that is present (2026-12-04)
 
 The cup scene has no second goal the model can carry out: no can is ever
