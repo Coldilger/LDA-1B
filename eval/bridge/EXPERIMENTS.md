@@ -31,28 +31,22 @@ the rest of this repo's experiments.
   world-model signal.** One hypothesis, two opposite interventions:
   suppress the foresight signal where the model normally uses it (F1,
   mimic-video), or turn it on where the model normally doesn't (LDA-1B).
-  **Done (2026-08-19), real closed-loop, via RoboCasa** — turning the
-  dormant world-model path on doesn't help (44% vs 48% baseline, within
-  this thesis's own noise floor for a single 50-episode run). See
-  `experiment1_ablation/README.md`.
-- [`experiment2_oracle/`](experiment2_oracle/) — **Oracle injection.**
-  Replace the predicted future with the ground-truth future, encoded
-  through each model's own pipeline. **Done, live probe via RoboCasa** —
-  both oracle and world-model conditions are worse than a trivial
-  zero-action baseline (0.90 vs 0.75 L1) at matching what the real policy
-  actually does. Confirmed 2026-08-21 at ~10x scale (n=595, up from n=62)
-  with a genuine successful-episodes-only filter (n=419) — barely moves the
-  numbers, ruling out "comparing against a mediocre policy" as the
-  explanation. Four alternative explanations also checked and ruled out
-  (task undertraining, frame ordering, dead action dims, chunk-length
-  mismatch) — reads as a genuine property of this checkpoint's
-  `inverse_dynamics` pathway. **The correctness question, resolved
-  2026-08-23:** a direct `L1(oracle_action, world_model_action)` (job
-  634481, n=595) comes out ~0.90 — as large as either condition's distance
-  to the real policy's action — so oracle and world-model actions are
-  *not* close to each other. **Opposite finding from F1-VLA**: correctness
-  of the fed-in future genuinely changes this pathway's output. See
-  `ORACLE_EXPERIMENT.md`'s "Resolved 2026-08-23" section.
+  **Done, real closed-loop, via RoboCasa.** Rerun 2026-11 on 150 seeded,
+  paired scenes: forecast on 62/150 vs. the authors' policy 67/150
+  (−3.3 pp [−12.7, +6.0], p = 0.58) — no measurable effect
+  (`../robocasa/closed_loop/paired_baseline_vs_wm_on.md`; the first
+  unseeded 44% vs. 48% compared different scenes).
+- [`experiment2_oracle/`](experiment2_oracle/) — **Oracle injection**
+  (run on RoboCasa: `../robocasa/experiment2_oracle/README.md`). **The
+  earlier result (oracle and forecast actions 0.90 vs. 0.75 L1 from a
+  zero-action baseline, "oracle and world-model actions far apart",
+  "opposite finding from F1-VLA") is withdrawn (2026-12-01):** it averaged
+  over all 138 output dimensions, 109 of them padding noise redrawn at every
+  call. **Recomputed** on the executed 12 × 29 dimensions with matched
+  noise (150 scenes, 8850 decisions): the real frame 16 steps ahead changes
+  the action by 0.29% of its norm, the model's own forecast by 0.22%,
+  another action noise draw by 1.58% — the slot's content matters no more
+  than noise in a typical decision, as for F1-VLA.
 - [`experiment3_cost/`](experiment3_cost/) — **Cost per decision.**
   Characterizes how much inference-time compute each model actually spends
   on its world-model computation. LDA-1B's default path has no extra
@@ -80,3 +74,30 @@ the rest of this repo's experiments.
   collapses (+59.1%→−11.4%) — a linear direction ridge missed accounted
   for nearly all of it. Future pose keeps a smaller, less certain
   nonlinear residual (+65.7%→+13.4%). See `experiment5_erasure/README.md`.
+
+## Follow-up experiments (advisor's list) — status 2026-12-06
+
+Run on RoboCasa (PnPCupToDrawerClose, 150 seeded paired scenes; Wilson /
+bootstrap 95% CIs, exact McNemar), except Experiment 12. Thesis chapter 6.
+
+- [`../robocasa/experiment6_7_swap/`](../robocasa/experiment6_7_swap/) —
+  **Experiments 6–7** (points 1 and 6), forecast-on mode. Done: other
+  forecasts and the real future make no significant difference (control
+  62/150); a real frame t−12 or t in the slot costs 18–20 pp, the loss sits
+  in the arm and waist commands.
+- [`../robocasa/closed_loop/RESULTS_exp8_exp9.md`](../robocasa/closed_loop/RESULTS_exp8_exp9.md)
+  — **Experiment 8** (point 7): the text the action head reads disturbs
+  the action (B = can: −15 to −17 pp), the forecast does not; limitation:
+  the cup scene has no second goal the model can carry out. **Experiment 9**
+  (point 4): forecast steps 0/1/4/16 flat (67/57/62/63 of 150); replanning
+  frequency (4, 8 or 16 of 16 actions executed; `N_ACT` in
+  `closed_loop.slurm`, `jobs_exp9_replan.txt`) running.
+- [`../robocasa/experiment11/`](../robocasa/experiment11/) — **Experiment
+  11** (point 5). Done: action-only 42/150 vs. co-trained 24/150.
+- [`experiment12_audit/`](experiment12_audit/) — **Experiment 12**
+  (point 9). Done: 90° orientation bug in our Bridge wrapper; fixed, still
+  0/288.
+- [`../robocasa/closed_loop/RESULTS_by_task_type.md`](../robocasa/closed_loop/RESULTS_by_task_type.md)
+  — **Point 10**, supplementary (separate task sample): no forecast effect
+  on six tasks or two types.
+- Experiment 10 (perturbed starts, point 8): not started.

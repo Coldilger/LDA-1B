@@ -20,7 +20,8 @@
 #   CONDITION=wmvg      eval/robocasa/server_policy_wm_steps.py, Experiment 9:
 #                       VG_STEPS forecast denoising steps (0 = baseline path),
 #                       every decision timed; LABEL defaults to wmvg${VG_STEPS}
-# Optional: N_EPISODES (default 50), LABEL, ENV_TASK (default the cup-to-drawer
+# Optional: N_ACT (actions executed per decision, of the 16 planned; default
+# 12 as in the authors' README; Experiment 9 replanning), N_EPISODES (default 50), LABEL, ENV_TASK (default the cup-to-drawer
 # task of all earlier runs; point 10 runs other GR1 tasks, e.g.
 # PnPPotatoToMicrowaveClose).
 # Per-episode outcomes go to closed_loop/episodes/<label>_<base>.txt as
@@ -89,7 +90,7 @@ export PYTHONPATH="$LDA_ROOT:$ROBOCASA_ROOT:${PYTHONPATH:-}"
   --args.n_episodes "$N_EPISODES" \
   --args.n_envs 1 \
   --args.max_episode_steps 720 \
-  --args.n_action_steps 12 \
+  --args.n_action_steps "${N_ACT:-12}" \
   --args.video_out_path /mnt/beegfsnew/scratch/3295540/robocasa-eval/videos/exp_${LABEL}_${SEED_BASE}_${SLURM_JOB_ID} \
   --args.pretrained_path "$CKPT"
 CLIENT_EXIT=$?
