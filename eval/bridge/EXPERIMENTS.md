@@ -90,8 +90,8 @@ bootstrap 95% CIs, exact McNemar), except Experiment 12. Thesis chapter 6.
   the action (B = can: −15 to −17 pp), the forecast does not; limitation:
   the cup scene has no second goal the model can carry out. **Experiment 9**
   (point 4): forecast steps 0/1/4/16 flat (67/57/62/63 of 150); replanning
-  frequency (4, 8 or 16 of 16 actions executed; `N_ACT` in
-  `closed_loop.slurm`, `jobs_exp9_replan.txt`) running.
+  frequency (4 / 8 / 12 deployed / 16 of 16 actions executed): 65 / 56 /
+  62 / 54 of 150, all paired differences contain 0 (+2.0 to −5.3 pp).
 - [`../robocasa/experiment11/`](../robocasa/experiment11/) — **Experiment
   11** (point 5). Done: action-only 42/150 vs. co-trained 24/150.
 - [`experiment12_audit/`](experiment12_audit/) — **Experiment 12**

@@ -32,6 +32,29 @@ world-model-on variant is within noise of the policy that does not forecast
 at all. Consistent with Experiment 1's internals (the action head barely
 reacts to the forecast slot).
 
+### Replanning frequency (2026-12-06)
+
+The deployed policy plans 16 actions per decision and executes 12
+(`n_action_steps`, authors' README). Here 4, 8 or all 16 are executed
+before the next decision (`N_ACT` in `closed_loop.slurm`,
+`jobs_exp9_replan.txt`; world model on, 4 forecast steps). Same 150 scenes,
+paired with the Experiment 1 world-model-on run (`wm_on`). 9 jobs, all
+`CLIENT_EXIT=0`, 50 episodes each; `python paired_stats_robocasa.py wm_on
+wm_on_act{4,8,16}`. Latency per decision does not depend on how many
+actions are executed; the deployed 430 ms is used for the time per
+executed action.
+
+| executed per decision | success | paired diff vs deployed [95% CI] | McNemar p | lost / gained | inference time per executed action, ms |
+|---|---|---|---|---|---|
+| 4 | 65/150 = 43.3% [35.7, 51.3] | +2.0 pp [−7.3, +11.3] | 0.78 | 25 / 28 | 108 |
+| 8 | 56/150 = 37.3% [30.0, 45.3] | −4.0 pp [−13.3, +5.3] | 0.47 | 27 / 21 | 54 |
+| **12 (deployed)** | 62/150 = 41.3% [33.8, 49.3] | — | — | — | 36 |
+| 16 | 54/150 = 36.0% [28.8, 43.9] | −5.3 pp [−14.0, +3.3] | 0.30 | 27 / 19 | 27 |
+
+**What this shows.** From replanning three times as often as deployed to
+executing the whole plan, success stays within noise of the deployed
+setting; the intervals do not rule out differences of about ±10 pp.
+
 ## Experiment 8 — instruction–foresight conflict (advisor's point 7), 2026-11-20
 
 Design as in F1-VLA's `eval/bridge/experiment8_conflict`. The instruction

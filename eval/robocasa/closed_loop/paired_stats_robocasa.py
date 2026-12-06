@@ -21,7 +21,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 def load(condition: str) -> dict[int, tuple[int, bool]]:
     out = {}
     for f in sorted((HERE / "episodes").glob(f"{condition}_*.txt")):
-        base = int(f.stem.rsplit("_", 1)[1])
+        # exact <condition>_<seed base>.txt only: "wm_on_*" must not pick up
+        # wm_on_act4_1000.txt etc.
+        head, _, tail = f.stem.rpartition("_")
+        if head != condition or not tail.isdigit():
+            continue
+        base = int(tail)
         for line in f.read_text().split("\n"):
             if line.strip():
                 _, seed, ok = line.split()
