@@ -7,3 +7,7 @@ exp11policyonly 3000 788272
 exp11policyonly25k 1000 792590
 exp11policyonly25k 2000 792591
 exp11policyonly25k 3000 792592
+exp11full_wm_on 1000 812441
+exp11full_wm_on 2000 812442
+exp11full_wm_on 3000 812443
+exp11full_wm_on_smoke 1000 812439 (2 episodes)
