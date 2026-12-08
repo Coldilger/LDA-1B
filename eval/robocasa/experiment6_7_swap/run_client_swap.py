@@ -122,5 +122,11 @@ def _get_actions(self, observations):
 SE.SimulationInferenceEnv._get_actions_from_model = _get_actions
 SE.SimulationInferenceEnv.setup_environment = _setup
 
+if os.environ.get("DISPLACE_STEP"):  # Experiment 10: cup displacement (no-op unless set)
+    sys.path.insert(0, os.path.join(HERE, "..", "experiment10_displace"))
+    import displace_rc  # noqa: E402
+
+    print("[exp10] displacement step=%d dist=%.3f" % displace_rc.install(SE), flush=True)
+
 if __name__ == "__main__":
     tyro.cli(SE.eval_gr1_unified)

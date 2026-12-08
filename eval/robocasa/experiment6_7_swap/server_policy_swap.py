@@ -49,6 +49,7 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+import re
 import socket
 import time
 
@@ -76,6 +77,7 @@ def _rel(x, ref):
 
 class SwapPolicy:
     def __init__(self, vla, swap, seed_base, records, bank_store, bank_same, bank_other):
+        assert swap in SWAPS or re.fullmatch(r"stale:[1-9]\d*:[1-9]\d*", swap), f"unknown swap {swap}"
         self.vla, self.swap, self.seed_base = vla, swap, seed_base
         self.records, self.bank_store = records, bank_store
         os.makedirs(records, exist_ok=True)
@@ -142,6 +144,11 @@ class SwapPolicy:
         flag 1 when the exact donor did not exist and a fallback was used."""
         s, k = self.swap, self.k
         if s == "control":
+            return "fc", fA, 0
+        if s.startswith("stale:"):  # Experiment 10 (displacement after decision k_D - 1)
+            kd, n = (int(x) for x in s.split(":")[1:])
+            if kd <= k < kd + n and kd >= 1 and len(self.fc_hist) >= kd:
+                return "fc", self.fc_hist[kd - 1], 0
             return "fc", fA, 0
         if s.startswith("own:-"):
             d = int(s[5:])
@@ -245,7 +252,9 @@ def build_argparser():
     p.add_argument("--ckpt_path", required=True)
     p.add_argument("--port", type=int, default=10093)
     p.add_argument("--idle_timeout", type=int, default=1800)
-    p.add_argument("--swap", choices=SWAPS, required=True)
+    p.add_argument("--swap", required=True,
+                   help=f"one of {SWAPS}, or stale:<k_D>:<n> (Experiment 10: decisions k_D..k_D+n-1 get "
+                        "the own forecast of decision k_D-1, all others their own)")
     p.add_argument("--seed_base", type=int, required=True)
     p.add_argument("--records", required=True)
     p.add_argument("--bank_store", default=None, help="save own forecasts per episode (control run -> banks)")

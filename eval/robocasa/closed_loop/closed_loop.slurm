@@ -72,6 +72,14 @@ rm -f "$EPISODE_LOG"
 if [ -n "${LOG_OBJS:-}" ]; then export OBJ_LOG=$OUT/episodes/${LABEL}_${SEED_BASE}_objs.jsonl; rm -f "$OBJ_LOG"; fi
 export HF_HOME=/mnt/beegfsnew/scratch/3295540/hf_cache
 export DISPLAY=""
+# Experiment 10: CLIENT=eval/robocasa/experiment10_displace/run_client_displace.py
+# with DISPLACE_STEP / DISPLACE_DIST (cup displacement, per-episode log below)
+if [ -n "${DISPLACE_STEP:-}" ]; then
+  mkdir -p $LDA_ROOT/eval/robocasa/experiment10_displace/logs
+  export DISPLACE_STEP DISPLACE_DIST="${DISPLACE_DIST:-0.05}"
+  export DISPLACE_LOG=$LDA_ROOT/eval/robocasa/experiment10_displace/logs/${LABEL}_${SEED_BASE}.jsonl
+  rm -f "$DISPLACE_LOG"
+fi
 
 cd "$LDA_ROOT"
 /home/3295540/.conda/envs/lda_eval/bin/python "$SERVER" --ckpt_path "$CKPT" --port "$PORT" $SERVER_EXTRA > "$SERVER_LOG" 2>&1 &
@@ -84,7 +92,7 @@ done
 
 export PYTHONPATH="$LDA_ROOT:$ROBOCASA_ROOT:${PYTHONPATH:-}"
 /home/3295540/.conda/envs/robocasa/bin/python \
-  eval/robocasa/launcher/run_client.py \
+  "${CLIENT:-eval/robocasa/launcher/run_client.py}" \
   --args.env_name gr1_unified/${ENV_TASK:-PnPCupToDrawerClose}_GR1ArmsAndWaistFourierHands_Env \
   --args.port "$PORT" \
   --args.n_episodes "$N_EPISODES" \

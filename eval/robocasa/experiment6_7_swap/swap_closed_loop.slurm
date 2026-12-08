@@ -53,6 +53,14 @@ EXTRA="--records $STORE/records/${LABEL}_${SEED_BASE}"
 [ "${BANK_STORE:-0}" = 1 ] && EXTRA="$EXTRA --bank_store $STORE/banks/$LABEL"
 EXTRA="$EXTRA --bank_same ${BANK_SAME:-$STORE/banks/exp67_control} --bank_other ${BANK_OTHER:-$STORE/banks/exp67bank_other}"
 
+# Experiment 10: DISPLACE_STEP / DISPLACE_DIST turn on the cup displacement in
+# run_client_swap.py (SWAP=control or stale:<k_D>:<n>)
+if [ -n "${DISPLACE_STEP:-}" ]; then
+  mkdir -p $LDA_ROOT/eval/robocasa/experiment10_displace/logs
+  export DISPLACE_STEP DISPLACE_DIST="${DISPLACE_DIST:-0.05}"
+  export DISPLACE_LOG=$LDA_ROOT/eval/robocasa/experiment10_displace/logs/${LABEL}_${SEED_BASE}.jsonl
+  rm -f "$DISPLACE_LOG"
+fi
 cd "$LDA_ROOT"
 /home/3295540/.conda/envs/lda_eval/bin/python "$HERE/${SERVER_PY:-server_policy_swap.py}" --ckpt_path "$CKPT" --port "$PORT" \
   --swap "$SWAP" --seed_base "$SEED_BASE" $EXTRA > "$SERVER_LOG" 2>&1 &
