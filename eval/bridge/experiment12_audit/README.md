@@ -70,9 +70,9 @@ angles to 1e-8), converted exactly like SimplerEnv's replay script and its
 Octo reference policy (`euler2axangle`). Its **state** is approximate
 (section D): the episode-relative rotation differs from the trained value by
 28° (median; 90th percentile 82°), i.e. 2.0 / 1.0 / 0.7 training standard
-deviations on roll / pitch / yaw. F1-VLA still reaches 48% with it; whether
-the exact conversion changes F1-VLA's success is an evaluation-only test of
-the existing checkpoint (not run yet).
+deviations on roll / pitch / yaw. F1-VLA still reaches 48% with it; the exact
+conversion, tested later in the closed loop, gives 154/288 against 140/288
+(+4.9 pp [−1.0, +10.4], p = 0.13; Follow-up 2).
 
 mimic-video is consistent: it trains on `eef_transform`, which is the
 simulator's convention (the authors' docstring says so), and receives the
