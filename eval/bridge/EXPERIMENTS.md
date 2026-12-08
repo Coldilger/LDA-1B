@@ -93,7 +93,8 @@ bootstrap 95% CIs, exact McNemar), except Experiment 12. Thesis chapter 6.
   frequency (4 / 8 / 12 deployed / 16 of 16 actions executed): 65 / 56 /
   62 / 54 of 150, all paired differences contain 0 (+2.0 to −5.3 pp).
 - [`../robocasa/experiment11/`](../robocasa/experiment11/) — **Experiment
-  11** (point 5). Done: action-only 42/150 vs. co-trained 24/150.
+  11** (point 5). Done: action-only 42/150 vs. co-trained 24/150 (forecast off) and
+  28/150 (forecast on, +2.7 pp vs. off, p = 0.52).
 - [`experiment12_audit/`](experiment12_audit/) — **Experiment 12**
   (point 9). Done: 90° orientation bug in our Bridge wrapper; fixed, still
   0/288.

@@ -123,6 +123,28 @@ objectives help per policy sample.
    a seed-to-seed spread of a few points would be enough to move the
    point estimates.
 
+**Co-trained model with its forecast on (2026-12-08; advisor's point 5,
+"with and without its generation branch at inference").** The `full`
+checkpoint evaluated with `CONDITION=wm_on` (the world-model-on mode of
+Experiment 1: the action is computed from the latent forecast of the frame
+16 steps ahead), same 150 paired episodes; jobs 812441–812443 (smoke
+812439), `jobs_eval.txt`; label `exp11full_wm_on`.
+
+| run | success | per scene set (1000 / 2000 / 3000) |
+|---|---|---|
+| `full`, forecast off (above) | 24/150 = 16.0% [11.0, 22.7] | 5 / 10 / 9 |
+| `full`, forecast on | 28/150 = 18.7% [13.2, 25.7] | 7 / 11 / 10 |
+
+| comparison | paired difference [bootstrap 95%] | discordant | McNemar p |
+|---|---|---|---|
+| `full` forecast on − off | +2.7 pp [−3.3, +8.7] | 9 / 13 | 0.52 |
+| `policyonly` − `full` forecast on | +9.3 pp [+1.3, +18.0] | 14 / 28 | 0.044 |
+| `policyonly25k` − `full` forecast on | +4.0 pp [−4.0, +12.0] | 17 / 23 | 0.43 |
+
+Switching the forecast on at inference does not measurably change the
+co-trained model (as for the authors' checkpoint in Experiment 1: 67 off,
+62 on), and it stays below 100k action-only training.
+
 **Offline action error (the authors' metric) is not possible here.** The
 dataset has 1,000 demonstrations of this task and LDA's loader trains on all
 of them (`_get_trajectories` reads every line of `episodes.jsonl`; the
