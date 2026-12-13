@@ -1,0 +1,6 @@
+# Pilot (2026-12-13): authors' checkpoint, forecast off (deployed), scenes 1000-1049; d0 = grasp timing
+828479 baseline t24 d0.0 label=e10pilot_t24_d0
+828480 baseline t24 d0.03 label=e10pilot_t24_d3
+828481 baseline t24 d0.06 label=e10pilot_t24_d6
+828482 baseline t72 d0.03 label=e10pilot_t72_d3
+828483 baseline t72 d0.06 label=e10pilot_t72_d6

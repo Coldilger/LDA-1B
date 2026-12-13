@@ -124,6 +124,9 @@ def install(SE, step_at: int | None = None, dist: float | None = None, log: str 
                     if new is not None:
                         obs = new
                 rec["eef"].append(_eef(_rs(u)))
+                # first step at which the hand grasps the cup (pilot: when to displace)
+                if rec.get("first_grasp_step") is None and _grasped(_rs(u)):
+                    rec["first_grasp_step"] = u._e10_n
                 if info.get("success"):
                     rec["success_step"] = rec.get("success_step") or u._e10_n
             return obs, rew, term, trunc, info
