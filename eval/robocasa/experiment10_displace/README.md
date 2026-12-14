@@ -53,3 +53,21 @@ Two things the pilot shows about the hook (observations, not tested further):
   is moved towards the hand (median hand-to-cup distance at step 24: 8.5 cm
   after vs 13.4 cm before) and in 12/25 of those scenes the grasp check fires
   early (steps 44-69); 1 of these 12 succeeds. At 3 cm this does not happen.
+
+## Main runs (queued 2026-12-14)
+
+Step 24, 6 cm, scene sets 1000/2000/3000 (150 scenes), via the submit feeder
+(labels `ldae10_*`); outcomes in `../closed_loop/episodes/<label>_<base>.txt`.
+
+| label | server | forecast | displaced |
+|---|---|---|---|
+| `e10_off_d6` | `closed_loop.slurm`, `CONDITION=baseline` | off (deployed) | 6 cm |
+| `e10_on_d6` | `closed_loop.slurm`, `CONDITION=wm_on` | on | 6 cm |
+| `e10_control_d6` | `swap_closed_loop.slurm`, `SWAP=control` | on, own forecast via the swap hook | 6 cm |
+| `e10_stale_d6` | `swap_closed_loop.slurm`, `SWAP=stale:2:2` | decisions 2-3 get decision 1's forecast | 6 cm |
+| `e10_stale_d0` | `swap_closed_loop.slurm`, `SWAP=stale:2:2` | same | 0 cm |
+
+Undisplaced references are existing runs: `baseline_*`, `wm_on_*`,
+`exp67_control_*`. Tests: (on − off | displaced) vs (on − off | not
+displaced); (stale − control | displaced) vs (stale_d0 − control | not
+displaced). Policy noise is unseeded, so pairs are by scene only.
