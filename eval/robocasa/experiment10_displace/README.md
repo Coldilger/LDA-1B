@@ -36,8 +36,8 @@ compared (no paired test). Reference: `baseline_1000.txt` 24/50 (48%).
 | 24 | 0 cm | 24/50 | 48% [35, 61] | no-op hook, same rate as baseline |
 | 24 | 3 cm | 21/50 | 42% [29, 56] | |
 | 24 | 6 cm | 6/50 | 12% [6, 24] | |
-| 72 | 3 cm | 12/43 | 28% [17, 43] | job still running at time of writing |
-| 72 | 6 cm | 2/39 | 5% [1, 17] | job still running at time of writing |
+| 72 | 3 cm | 13/50 | 26% [16, 40] | |
+| 72 | 6 cm | 4/50 | 8% [3, 19] | 3 scenes already grasped, not moved |
 
 First grasp (`first_grasp_step`, robosuite `_check_grasp` on the cup) in the
 no-op run: every scene, earliest step 75, median 82, i.e. decision 6-7. So
@@ -45,7 +45,7 @@ T_D = 24 is well before the grasp and T_D = 72 is right before it.
 
 Two things the pilot shows about the hook (observations, not tested further):
 
-- At T_D = 72 the hand is already at the cup: in 9/43 (3 cm) and 12/39 (6 cm)
+- At T_D = 72 the hand is already at the cup: in 11/50 (3 cm) and 16/50 (6 cm)
   scenes the grasp check fires at step 72 itself, i.e. the teleported cup
   lands in contact with the fingers. That is a collision with the hand, not
   an unexpected change the policy has to plan around, so T_D = 72 is not used.
