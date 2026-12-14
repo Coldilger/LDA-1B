@@ -135,3 +135,33 @@ under at least one), but the *reason* is narrower than "nonlinear encoding"
       `experiment4_probing/README.md` (their probing methodology's own
       linear-vs-nonlinear question, answered on their own data too, now
       that the test has been built).
+
+## Ridge intercept flaw: rerun (2026-12-14, job 832298, `probe_fixed.py`)
+
+`ridge_fit_predict` (copied from F1-VLA) has no intercept, and the targets
+are not centred, so on standardised features its predictions have mean zero
+on the train split and it cannot output the targets' mean. Tested first on
+F1-VLA (−254% → +12% for current pose,
+[F1-VLA README](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
+Here: features re-extracted (the August files were lost in the October
+scratch purge) with the same server, 16 live episodes × 50 samples, but on
+fixed scene seeds 7000-7015 (the originals were unseeded, so the old numbers
+are matched only approximately). Episode-level split, 12 train / 4 val
+episodes.
+
+| target | original | + intercept | + intercept, episode-grouped CV | (August, original) |
+|---|---|---|---|---|
+| current pose | −254.2% | +82.3% | **+81.7%** | −229% |
+| future delta (K = 5) | +48.5% | +58.2% | **+58.7%** | +40.6% |
+
+Reading:
+
+- The original probe reproduces the August pattern (current pose far below
+  the constant, future delta positive) on new scenes.
+- With the intercept, a *linear* probe reads both current pose (+82%) and
+  the future delta (+59%). So the August conclusion "recoverable only
+  nonlinearly, ridge fails" was an artefact of the probe: LDA-1B's features
+  carry current and future pose linearly as well.
+- The future delta was barely affected by the flaw (its mean is near zero),
+  as expected; the current pose was.
+- Caveat: 16 episodes, 4 of them for validation.
