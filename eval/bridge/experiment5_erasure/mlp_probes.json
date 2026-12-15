@@ -1,0 +1,40 @@
+{
+ "features": "../experiment4_probing/features_lda_robocasa.npz",
+ "n": 800,
+ "a_current_from_features": {
+  "mean": 83.43222486027854,
+  "min": 82.39925786866363,
+  "max": 84.21939894521036,
+  "wd": 1.0,
+  "epochs": 288
+ },
+ "b_future_from_features": {
+  "mean": 72.23928222498557,
+  "min": 71.20102463923578,
+  "max": 72.84195009277984,
+  "wd": 1.0,
+  "epochs": 300
+ },
+ "c_future_from_current_pose": {
+  "mean": 77.37464510608687,
+  "min": 76.3660073155138,
+  "max": 78.1798097140347,
+  "wd": 0.0001,
+  "epochs": 300
+ },
+ "d_future_from_pose_and_features": {
+  "mean": 73.94387912251348,
+  "min": 73.54252296187347,
+  "max": 74.45912448392092,
+  "wd": 1.0,
+  "epochs": 300
+ },
+ "d_conditional_gain_pp": -3.4307659835733944,
+ "e_residual_future_from_features": {
+  "mean": -10.010252650911669,
+  "min": -11.316819167037307,
+  "max": -8.078615125843982,
+  "wd": 0.01,
+  "epochs": 283
+ }
+}

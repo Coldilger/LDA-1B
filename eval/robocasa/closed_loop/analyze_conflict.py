@@ -51,7 +51,7 @@ def main():
             print(f"| {n}: \"{x['instruction'][0]}\" | {boot(x['fc_rel_AB'])} | {boot(x['d_BB_AA'])} | {boot(x['d_AB_AA'])} "
                   f"| {boot(x['d_BA_BB'])} | {boot(x['follow_AB'])} | {boot(x['follow_BA'])} |")
     labels = [f"cfl{t}{f}{a.alt}" for t, f in (("A", "B"), ("B", "A"), ("B", "B"))]
-    present = [l for l in labels if list((HERE / "episodes").glob(f"{l}_*.txt"))]
+    present = [l for l in labels if list((HERE / "episodes").glob(f"{l}_[0-9]*.txt"))]
     if present:
         print(f"\n### Closed loop (B = {a.alt}); text A / forecast A = wm_on\n")
         for l in present:

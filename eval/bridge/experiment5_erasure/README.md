@@ -175,3 +175,36 @@ Reading:
 - **Caveat for F1-VLA and mimic-video:** on Bridge, even the true current
   pose predicts the 5-step future change only by +2-3%, so this target leaves
   little room for any representation to show future information.
+
+## Nonlinear probes (2026-12-15, `mlp_probes.py`)
+
+Does the conclusion above hold for a nonlinear probe ("the future is there,
+just not linearly")? The ridge intercept flaw never applied to MLPs, but the
+earlier MLP runs used older feature files and chose their stopping epoch on
+the validation episodes. Here: the ProbeHead of
+`experiment4_probing/train_probe.py` (2 × 256, ReLU, dropout 0.1), the same
+episode split as above, weight decay and epochs chosen by 5-fold CV grouped by
+episode on the training episodes only, refit with 3 initialisation seeds
+(mean, range in brackets). Conditional probing (Hewitt et al. 2021): future
+from [true current pose, features] minus future from the true current pose
+alone; > 0 would mean the features add future information. Jobs 836070–836072
+(300 epochs max); LDA-1B rerun with up to 1500 epochs (836106) because its CV
+hit the 300-epoch cap; the 1500-epoch numbers are shown.
+
+| gain over constant, % | F1-VLA | mimic-video | LDA-1B |
+|---|---|---|---|
+| current pose from features | +11.4 [+8.1, +14.9] | −24.0 [−33.5, −18.1] | +83.5 [+83.0, +84.2] |
+| future change from features | −2.1 | −10.3 | +73.3 |
+| future change from the true current pose | +2.7 | +2.2 | +80.0 |
+| future from pose + features | −1.7 | −6.1 | +74.8 |
+| **conditional gain (pp)** | **−4.4** | **−8.3** | **−5.2** |
+| residual future from features | −1.6 | −12.5 | −13.8 |
+
+Reading: no model's features add future information beyond the true current
+pose for a nonlinear probe either; adding them to the pose makes the
+prediction worse (more inputs to overfit, nothing to gain). LDA-1B's MLP reads
+the future change better than ridge did (+73% vs +59%), but the true current
+pose through the same MLP does better still (+80%). mimic-video's MLP falls
+below the constant (4096 dims, 300 training samples): no pose readable.
+F1-VLA's MLP matches the linear probe (+11% vs +12% current pose).
+Same caveats: one split; LDA-1B 16 episodes.

@@ -52,7 +52,7 @@ CONDS = {  # tag -> (label, advisor's point)
 
 def outcomes(label: str) -> dict[int, bool]:
     out = {}
-    for f in sorted(EPISODES.glob(f"{label}_*.txt")):
+    for f in sorted(EPISODES.glob(f"{label}_[0-9]*.txt")):
         for line in f.read_text().split("\n"):
             if line.strip():
                 _, seed, ok = line.split()
@@ -95,7 +95,7 @@ def holm(ps):
 
 def decisions(label: str):
     eps = {}
-    for d in sorted(RECORDS.glob(f"{label}_*")):
+    for d in sorted(RECORDS.glob(f"{label}_[0-9]*")):
         for f in sorted(d.glob("episode_*.npz")):
             recs = np.load(f, allow_pickle=True)["records"]
             if len(recs) == 0:
