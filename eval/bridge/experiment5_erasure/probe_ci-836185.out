@@ -1,0 +1,12 @@
+../experiment4_probing/features_lda_robocasa.npz: n=800 dim=5120 episodes=16 k=4 repeats=5
+  repeat 1/5 done
+  repeat 2/5 done
+  repeat 3/5 done
+  repeat 4/5 done
+  repeat 5/5 done
+  current        +79.3%  [+74.2, +83.7]
+  future         +56.8%  [+44.8, +67.0]
+  future_pose    +65.7%  [+52.6, +76.1]
+  future_both    +60.4%  [+49.1, +69.9]
+  residual        +1.2%  [+0.5, +2.3]
+  conditional     -5.3%  [-10.1, -1.2]

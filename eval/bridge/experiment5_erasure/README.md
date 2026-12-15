@@ -208,3 +208,30 @@ pose through the same MLP does better still (+80%). mimic-video's MLP falls
 below the constant (4096 dims, 300 training samples): no pose readable.
 F1-VLA's MLP matches the linear probe (+11% vs +12% current pose).
 Same caveats: one split; LDA-1B 16 episodes.
+
+## Intervals: every episode held out once (2026-12-15, `probe_ci.py`)
+
+Advisor's point 3 applied to the probes: the numbers above come from one
+episode split (a quarter of the episodes evaluated, no interval). Here the
+corrected ridge probe is cross-fitted (4 folds by episode, so every episode is
+held out once; 5 repeats with different fold assignments, held-out errors
+averaged), and the 95% CI comes from a bootstrap over episodes. Gain over
+the constant predictor, %; conditional = future from [true pose, features]
+minus future from true pose (points, paired bootstrap).
+
+| | F1-VLA (40 ep.) | mimic-video (40 ep.) | LDA-1B (16 ep.) |
+|---|---|---|---|
+| current pose from features | +5.0 [−0.1, +9.6] | −0.1 [−4.9, +3.9] | +79.3 [+74.2, +83.7] |
+| future change from features | −0.0 [−0.2, +0.2] | +0.0 [−0.2, +0.3] | +56.8 [+44.8, +67.0] |
+| future change from the true current pose | +0.4 [−1.2, +1.9] | +0.5 [−1.1, +1.8] | +65.7 [+52.6, +76.1] |
+| future from pose + features | −0.0 [−0.3, +0.2] | +0.0 [−0.2, +0.3] | +60.4 [+49.1, +69.9] |
+| **conditional (points)** | **−0.5 [−1.9, +1.2]** | **−0.5 [−1.8, +1.1]** | **−5.3 [−10.1, −1.2]** |
+| residual future from features | +0.3 [−0.1, +0.6] | +0.1 [−0.2, +0.4] | +1.2 [+0.5, +2.3] |
+
+Reading: the single split was favourable for F1-VLA (+12.3% there vs +5.0%
+here, interval touching 0) and mimic-video (+2.9% vs −0.1%); these
+cross-fitted numbers supersede it. No model's features add future
+information beyond the true current pose: the conditional gain is never
+positive and is significantly negative for LDA-1B; the residual version
+finds at most 1–2%. LDA-1B rests on 16 episodes; an extension to 48
+(`experiment4_probing/probe_more.slurm`, scene seeds 7016–7047) is running.
