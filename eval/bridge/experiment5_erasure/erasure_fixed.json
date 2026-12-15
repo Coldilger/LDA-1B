@@ -1,0 +1,50 @@
+{
+ "features": "../experiment4_probing/features_lda_robocasa.npz",
+ "n": 800,
+ "chance": 0.08333333333333333,
+ "before": {
+  "current": 81.65252987169072,
+  "future": 58.703356395530044,
+  "episode_acc": 0.98,
+  "distortion": 0.0
+ },
+ "erase_episode": {
+  "current": 71.25992649788243,
+  "future": 55.56542978755095,
+  "episode_acc": 0.5733333333333334,
+  "distortion": 0.44127829148194886
+ },
+ "erase_current": {
+  "current": -1.7031771972544994e-14,
+  "future": -0.07146541308832854,
+  "episode_acc": 0.6133333333333333,
+  "distortion": 0.8508865048064659
+ },
+ "erase_random": [
+  {
+   "current": 15.10953375217316,
+   "future": -5.275693622293905,
+   "distortion": 0.7543303879947213
+  },
+  {
+   "current": 4.15202553550825,
+   "future": -9.318837669616569,
+   "distortion": 0.8600294979185197
+  },
+  {
+   "current": 33.055194070976746,
+   "future": -25.631992344630895,
+   "distortion": 0.7562218196684618
+  },
+  {
+   "current": 24.115342194802793,
+   "future": -6.072739072797036,
+   "distortion": 0.8099092196777009
+  },
+  {
+   "current": 31.400544859385036,
+   "future": -2.173016064570944,
+   "distortion": 0.7389227463935618
+  }
+ ]
+}

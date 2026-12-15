@@ -138,3 +138,40 @@ the way it does for F1/mimic's ablation hook. Not scoped further.
       pose direction ridge's CV-selected L2 regularization misses — a real,
       somewhat surprising methodological finding in its own right, not
       just a footnote.
+
+## Rerun with the corrected probe (2026-12-15, `erasure_fixed.py`, `future_beyond_current.py`)
+
+The earlier Level A numbers were measured with the Experiment 4 ridge probe
+that had no intercept, so their pose gains carry no information. Rerun on the
+2026-12-14 re-extracted features with the corrected probe (intercept,
+episode-grouped CV) and the Experiment 4 episode split. Gains over the
+constant on held-out episodes; LEACE fit on the train split only.
+
+| | F1-VLA | mimic-video | LDA-1B |
+|---|---|---|---|
+| before: current / future | +12.3% / −0.9% | +2.9% / −0.2% | +81.7% / +58.7% |
+| episode identity erased (id acc. → ) | −1.1% / −0.4% (1.00 → 0.01) | −6.7% / +0.2% (1.00 → 0.05) | +71.3% / +55.6% (0.98 → 0.57) |
+| current pose erased | 0.0% / −1.8% | 0.0% / −0.3% | 0.0% / −0.1% |
+| random subspace of the same rank erased, 5 draws (mean) | +10.1% / −0.7% | −2.9% / −0.2% | +21.6% / −9.7% |
+| future from the TRUE current pose alone (no features) | +2.6% | +2.1% | +66.3% |
+| future minus its linear prediction from the true current pose, from the features | −1.1% | −0.1% | +3.0% |
+
+Reading:
+
+- **F1-VLA:** the little current pose it carries (+12%) goes with episode
+  identity (erasing which scene it is removes it); no future information.
+- **mimic-video:** current pose at noise level (random erasures move it by
+  −16 to +4 points); no future information.
+- **LDA-1B:** the pose is not a by-product of scene identity (erasing
+  identity, only partly successful, leaves +71% / +56%). Erasing current pose
+  removes the future readout, but so does erasing a random subspace of the
+  same size (116 of 5120 dims with 600 samples), so the erasure alone cannot
+  say why. The residual test answers it: the true current pose alone predicts
+  the future change better (+66%) than the features do (+59%), and what the
+  current pose does not explain is barely readable from the features (+3%,
+  one split, no interval). So LDA-1B's "future" readout is almost entirely
+  the current pose implying the next movement, not separate information about
+  the future.
+- **Caveat for F1-VLA and mimic-video:** on Bridge, even the true current
+  pose predicts the 5-step future change only by +2-3%, so this target leaves
+  little room for any representation to show future information.

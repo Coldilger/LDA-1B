@@ -1,0 +1,7 @@
+{
+ "a_future_from_current_pose": 66.29224185630949,
+ "b_future_from_features": 58.703356395530044,
+ "residualiser_alpha": 4.641588833612777,
+ "c_residual_future_from_features": 3.0493140728232118,
+ "residual_share_of_future_l1_val": 0.3370775814369051
+}
