@@ -235,3 +235,37 @@ information beyond the true current pose: the conditional gain is never
 positive and is significantly negative for LDA-1B; the residual version
 finds at most 1–2%. LDA-1B rests on 16 episodes; an extension to 48
 (`experiment4_probing/probe_more.slurm`, scene seeds 7016–7047) is running.
+
+## LDA-1B on 48 episodes (2026-12-17, job 840808, `probe_ci_48.json`)
+
+The LDA-1B column above rested on 16 episodes. 32 more live RoboCasa
+episodes were extracted (scene seeds 7016–7047, jobs 836179–836182,
+`LDA-1B/eval/bridge/experiment4_probing/probe_more.slurm`) and merged with
+the first 16 (`merge_more.py`; 48 episodes × 50 decisions = 2400 samples).
+Same cross-fitted probe and intervals.
+
+| LDA-1B | 16 episodes | **48 episodes** |
+|---|---|---|
+| current pose from features | +79.3 [+74.2, +83.7] | **+86.3 [+82.8, +88.8]** |
+| future change from features | +56.8 [+44.8, +67.0] | **+70.1 [+64.8, +74.3]** |
+| future change from the true current pose | +65.7 [+52.6, +76.1] | **+68.9 [+60.2, +75.8]** |
+| future from pose + features | +60.4 [+49.1, +69.9] | **+72.9 [+67.8, +76.9]** |
+| **conditional (points)** | **−5.3 [−10.1, −1.2]** | **+4.0 [+0.4, +8.5]** |
+| residual future from features | +1.2 [+0.5, +2.3] | **+10.0 [+7.3, +13.3]** |
+
+Reading:
+
+- The sign of the conditional gain flipped. With 16 episodes, adding the
+  5120 features to the true pose made the prediction worse (too few
+  episodes to fit that many inputs); with 48, the features add a small,
+  significant amount beyond the current pose (+4.0 points; residual +10%).
+- So the earlier statement "LDA-1B holds no future information beyond its
+  current pose" does not hold on 48 episodes. The hidden state carries the
+  pose and a little more about the next movement.
+- **What that extra information is, is not tested.** The model sees a
+  short history of frames, so its hidden state can hold the recent motion
+  (velocity), which the current pose alone does not contain; information
+  about where the arm is moving is not the same as a forecast. The direct
+  test is a stronger baseline: condition on the current *and the previous*
+  pose (both are in the data, consecutive decisions of each episode) and
+  see whether the features still add anything.
