@@ -71,3 +71,46 @@ Undisplaced references are existing runs: `baseline_*`, `wm_on_*`,
 `exp67_control_*`. Tests: (on − off | displaced) vs (on − off | not
 displaced); (stale − control | displaced) vs (stale_d0 − control | not
 displaced). Policy noise is unseeded, so pairs are by scene only.
+
+## Results (2026-12-18, jobs 834616-836601, 150 cup scenes, step 24, 6 cm)
+
+Scripts: `analyze_exp10.py` (run from `../closed_loop/episodes`; Wilson 95%
+intervals, paired bootstrap over scenes with 20,000 resamples, exact
+McNemar), `analyze_direction.py` (hand motion). The cup was moved in all 150
+scenes of every displaced condition (no grasp before step 24).
+
+| condition | not displaced | displaced 6 cm |
+|---|---|---|
+| forecast off (deployed) | 67/150, 44.7% [36.9, 52.7] (`baseline_*`) | 30/150, 20.0% [14.4, 27.1] |
+| forecast on | 62/150, 41.3% [33.8, 49.3] (`wm_on_*`) | 27/150, 18.0% [12.7, 24.9] |
+| forecast on, own forecast via swap hook (control) | 62/150, 41.3% (`exp67_control_*`) | 32/150, 21.3% [15.5, 28.6] |
+| stale forecast, decisions 2-3 | 60/150, 40.0% [32.5, 48.0] | 32/150, 21.3% [15.5, 28.6] |
+
+Paired differences (percentage points, 95% bootstrap interval):
+
+| difference | not displaced | displaced | interaction (displaced − not) |
+|---|---|---|---|
+| on − off | −3.3 [−12.7, +6.0] | −2.0 [−10.0, +6.0] | +1.3 [−11.3, +14.0] |
+| stale − control | −1.3 [−7.3, +4.7] (10 vs 12 discordant) | 0.0 [−4.7, +4.7] (6 vs 6) | +1.3 [−6.7, +9.3] |
+
+The displacement itself costs about 24 points with the forecast off or on
+(off −24.7 [−34.0, −16.0], on −23.3 [−32.7, −14.0], both McNemar p < 0.001).
+Neither difference changes with the displacement: no sign that the forecast
+helps more, or that a stale forecast hurts more, when the robot has to adapt.
+
+The stale forecast was applied: in the per-decision records
+(`outputs/exp67/records/e10_stale_*`) the forecast given at decisions 2-3
+differs from the fresh one by 46% (relative L2), and by 0 at decision 4. But it
+changes the executed action by about as much as redrawing the forecast's own
+noise (mean action distance 0.0024 vs 0.0021 at decisions 2-3, displaced and
+not). The swap server seeds the policy noise per decision, so stale and control
+runs are identical up to step 24 and stay within 1 mm of each other until a
+median of step 75; their hand motion towards the cup's new side over decisions
+2-3 differs by 0.00 cm [−0.01, +0.01]. On vs off are not noise-paired (the
+deployed server is unseeded) and differ by +0.00 cm [−0.32, +0.33] over the
+same window. All conditions move the hand about 2.2-2.4 cm towards the new side
+within these 2 decisions.
+
+Observation, not tested further: the stale forecast is as far from the fresh
+one without a displacement (45%) as with one (46%), so over 1-2 decisions the
+forecast's own drift is larger than what a 6 cm cup move adds to it.
